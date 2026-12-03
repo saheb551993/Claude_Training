@@ -1,0 +1,6 @@
+# Product aliases for identifier extraction (verified against the corpus by tests/unit/test_aliases.py).
+# A user may say "cardiorin heart failure study" instead of "CR-150"; names/indications map to the product code.
+products:
+  VX-200: {names: [vexalimab], indications: [psoriasis]}
+  CR-150: {names: [cardiorin], indications: [heart failure]}
+  NE-300: {names: [neuravance], indications: []}

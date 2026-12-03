@@ -1,0 +1,18 @@
+{"q": "What does CPT 70551 require under Plan Gold?", "cat": "single_hop", "hops": 1, "expect_all": ["prior authorization"]}
+{"q": "What does ICD-10 E11.9 describe?", "cat": "single_hop", "hops": 1, "expect_all": ["type 2 diabetes without complications"]}
+{"q": "What does SOP clause 7.1 say about metformin after contrast?", "cat": "single_hop", "hops": 1, "expect_all": ["48 hours"]}
+{"q": "How long must consent forms be retained?", "cat": "single_hop", "hops": 1, "expect_all": ["6 years"]}
+{"q": "Within how many days must affected individuals be notified of a PHI breach?", "cat": "single_hop", "hops": 1, "expect_all": ["60 days"]}
+{"q": "Which denial reason code applies to missing metformin documentation?", "cat": "single_hop", "hops": 1, "expect_all": ["D-17"]}
+{"q": "Which CPT code supports an HbA1c test?", "cat": "single_hop", "hops": 1, "expect_all": ["83036"]}
+{"q": "Does a contrast CT claim for a member on metformin need extra documentation, and how long is metformin held?", "cat": "multi_hop", "hops": 3, "expect_all": ["D-17", "48 hours"]}
+{"q": "For atrial fibrillation patients on warfarin, which painkiller is contraindicated and which is the preferred alternative?", "cat": "multi_hop", "hops": 2, "expect_all": ["bleeding risk", "acetaminophen"]}
+{"q": "Audit logs are kept how long, and what share of paid claims is audited against them?", "cat": "multi_hop", "hops": 2, "expect_all": ["6 years", "5 percent"]}
+{"q": "Which supplement is contraindicated with the first-line hypertension drug, and which CPT code covers the hypertension office visit?", "cat": "multi_hop", "hops": 2, "expect_all": ["potassium supplements", "99213"]}
+{"q": "If an MRI brain needs pre-authorization and the provider is out-of-network, what are the decision time and the payment rate?", "cat": "multi_hop", "hops": 2, "expect_all": ["3 business days", "60 percent"]}
+{"q": "Diabetes drug first-line therapy: what renal threshold contraindicates it and what is the hold after contrast imaging?", "cat": "multi_hop", "hops": 2, "expect_all": ["eGFR below 30", "48 hours"]}
+{"q": "Which protocol covers anticoagulation and what INR monitoring interval does it set?", "cat": "multi_hop", "hops": 2, "expect_all": ["4 weeks"]}
+{"q": "A member on warfarin needs a contrast CT: what claim documentation denial code could apply?", "cat": "multi_hop", "hops": 3, "expect_all": ["D-17", "bleeding risk"]}
+{"q": "Which drug that treats type 2 diabetes must be held after contrast, and which claim code is denied if that review is missing?", "cat": "multi_hop", "hops": 3, "expect_all": ["48 hours", "D-17"]}
+{"q": "Which regulation log retention supports the claims audit of E11.9 HbA1c claims?", "cat": "multi_hop", "hops": 3, "expect_all": ["6 years", "83036"]}
+{"q": "For hypertension office visit coding, what drug-safety check applies to the first-line drug?", "cat": "multi_hop", "hops": 2, "expect_all": ["99213", "potassium"]}

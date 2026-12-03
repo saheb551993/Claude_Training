@@ -1,0 +1,1 @@
+Overlay (protocol): summarize the study design, dosing, eligibility, dose-modification and safety-management content exactly as stated in the evidence. Present dosing and criteria as the protocol's text, never as advice for a person.

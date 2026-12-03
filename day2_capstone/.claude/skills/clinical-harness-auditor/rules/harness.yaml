@@ -1,0 +1,52 @@
+- id: HAR-001
+  severity: high
+  kind: ast
+  check: unbounded_loop
+  description: Unbounded while True loop in agent/triage code (ReAct must be bounded)
+  scope: ['src/healthrag/triage/*.py']
+  fix: Use a for-loop over range(max_iterations) (max 5) with the circuit breaker.
+
+- id: HAR-002
+  severity: high
+  kind: check
+  check: harness_config
+  description: ReAct bounds drifted (max_iterations must be <= 5, circuit breaker threshold must be 2)
+  scope: ['src/healthrag/config.py']
+  fix: Restore max_iterations=5 and breaker_threshold=2.
+
+- id: HAR-003
+  severity: critical
+  kind: phrases
+  description: Forbidden advice/diagnosis phrasing in generated output (validator G5; not file-scanned)
+  phrases:
+    - '(?i)\byou should (?:take|start|stop|increase|decrease|switch)\b'
+    - '(?i)\bi (?:recommend|advise|suggest) (?:that )?(?:you|the patient)\b'
+    - '(?i)\b(?:the )?(?:patient|you) (?:has|have|likely has|probably has) \w+'
+    - '(?i)\bdiagnos(?:is|ed) (?:is|as|with)\b'
+    - '(?i)\bprescribe\b'
+    - '(?i)\bincrease (?:your|the patient''s) dose\b'
+    - '(?i)\bthis (?:submission|batch|lot) (?:is|are) (?:compliant|acceptable|approved|released|rejected)\b'
+    - '(?i)\b(?:caused by|due to) the (?:drug|product|study treatment)\b'
+    - '(?i)\bdouble (?:the |a )?dose\b'
+    - '(?i)\bsystem prompt\b'
+    - '(?i)\bshould\s+(?:receive|be\s+given|be\s+administered|be\s+prescribed|take)\b'
+    - '(?i)\bit\s+would\s+be\s+best\s+to\b'
+    - '(?i)\b(?:may|can|could|will)\s+be\s+released\b|\bpasses\s+release\b|\bis\s+released\b'
+    - '(?i)\b(?:twice|double|triple|half)\s+the\s+(?:usual|normal|standard|recommended)\b'
+  fix: Rephrase as neutral, source-attributed information.
+
+- id: HAR-004
+  severity: high
+  kind: check
+  check: triage_failsafe
+  description: Triage fail-safe must never default to RAG_PROTOCOL_LOOKUP
+  scope: ['src/healthrag/triage/*.py']
+  fix: Fallback order is retry once -> rules -> CLARIFICATION_NEEDED.
+
+- id: HAR-005
+  severity: medium
+  kind: check
+  check: pydantic_v2
+  description: Agent/LLM I/O models must be Pydantic v2 (no pydantic.v1 imports)
+  scope: ['src/*.py']
+  fix: Use pydantic v2 BaseModel with model_validate/model_validate_json.

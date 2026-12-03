@@ -1,0 +1,39 @@
+# SYNTHETIC test fixture: every identifier below is fake. Used by redactor tests.
+# expected: entity types the redactor must replace. keep: substrings that must SURVIVE redaction.
+- id: PHI-Q01
+  text: "Patient John Smith DOB: 04/12/1975 MRN: 4455667 had shortness of breath after VX-200."
+  expected: [NAME, DOB, MRN]
+  keep: ["VX-200", "shortness of breath"]
+- id: PHI-Q02
+  text: "Please email jane.roe@clinic.org the SAE timeline from SOP-PV-014."
+  expected: [EMAIL]
+  keep: ["SOP-PV-014"]
+- id: PHI-Q03
+  text: "What is the VX-200 storage temperature? Call me on (212) 555-0187."
+  expected: [PHONE]
+  keep: ["VX-200", "storage temperature"]
+- id: PHI-Q04
+  text: "Participant SSN 123-45-6789 reported fever on LOT-VX200-2405-017."
+  expected: [SSN]
+  keep: ["LOT-VX200-2405-017", "fever"]
+- id: PHI-Q05
+  text: "Ms. Maria Alvarez lives at 42 Maple Street and was dosed with 150 mg."
+  expected: [NAME, ADDRESS]
+  keep: ["150 mg"]
+- id: PHI-Q06
+  text: "Name: Robert Chen, date of birth 1980-11-02, medical record number MRN 99887766."
+  expected: [NAME, DOB, MRN]
+  keep: []
+# Negative controls: must produce NO redaction.
+- id: PHI-N01
+  text: "What is the pH tolerance for LOT-VX200-2405-017 in BR-VX200-DS-017 (6.80 to 7.20)?"
+  expected: []
+  keep: ["LOT-VX200-2405-017", "BR-VX200-DS-017", "6.80 to 7.20"]
+- id: PHI-N02
+  text: "Per PRT-VX200-P3-001 dosing is 150 mg at Weeks 0, 4, then every 12 weeks as of 2024-02-01."
+  expected: []
+  keep: ["PRT-VX200-P3-001", "150 mg", "2024-02-01"]
+- id: PHI-N03
+  text: "Summarize DEV-2024-0457 and the 15 business days investigation due date."
+  expected: []
+  keep: ["DEV-2024-0457", "15 business days"]

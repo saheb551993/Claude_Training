@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Healthcare Support Agent</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/ui/app.css"></head>
+<body>
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true">+</span><div><h1>Care Support Assistant</h1><small>Hybrid RAG vs Graph RAG · LangChain + LangGraph</small></div></div>
+  <nav role="tablist">
+    <button data-tab="chat" class="on" role="tab">1 Ingest &amp; Chat</button>
+    <button data-tab="kg" role="tab">2 3D Knowledge Graph</button>
+    <button data-tab="flow" role="tab">3 Workflow</button>
+    <button data-tab="kpi" role="tab">4 Hyperparameters &amp; KPIs</button>
+    <button data-tab="cmp" role="tab">5 Compare</button>
+  </nav>
+  <div class="hdr-right">
+    <span id="keystatus" class="pill">checking…</span>
+    <button id="settingsbtn" class="ghost" title="Hyperparameters">⚙ Settings</button>
+    <button id="themebtn" class="ghost" title="Toggle theme" aria-label="Toggle theme">🌓</button>
+  </div>
+</header>
+
+<div id="app">
+  <section id="chat" class="tab on">
+    <div class="chatcol">
+      <div id="banner" hidden></div>
+      <div id="log">
+        <div id="welcome">
+          <div class="hero-ic">+</div>
+          <h2>How can I help today?</h2>
+          <p>Ask about coverage, appointments, medications or billing. Answers are grounded in our knowledge base and cite their sources.</p>
+          <div id="tq"></div>
+        </div>
+      </div>
+      <div class="ctl">
+        <label>Practice area <select id="area"></select></label>
+        <label>Execution mode <select id="pipeline"><option value="hybrid">Hybrid RAG</option><option value="graph">Graph RAG</option></select></label>
+        <label class="upl">Upload PDF/DOCX/TXT <input type="file" id="file" accept=".pdf,.docx,.txt,.md"></label>
+      </div>
+      <form id="form">
+        <span id="mode"></span>
+        <input id="q" autocomplete="off" placeholder="Ask a question…" aria-label="Question">
+        <button id="send" class="primary">Send</button>
+      </form>
+      <p class="note">General information only, not medical advice. In an emergency call 911.</p>
+    </div>
+    <aside id="evidence"><div class="evhead"><h2>Evidence</h2><span id="timing"></span></div>
+      <div id="evlist" class="empty">Retrieved passages will appear here, with how each was found.</div>
+      <details id="kbdet"><summary>Knowledge base &amp; ingestion</summary><button id="kbreingest" class="primary wide">Re-ingest data</button><div id="kbbody"></div></details></aside>
+  </section>
+
+  <section id="kpi" class="tab">
+    <div class="kpihead"><div><h2>Performance &amp; quality</h2><p class="sub">Offline evaluation plus live session metrics.</p></div>
+      <div><button id="loadbtn" class="ghost">Run load test</button> <button id="runeval" class="primary">Run offline eval</button></div></div>
+    <div class="cards" id="hp"></div><div id="livekpi"></div><div id="kpibody"></div>
+  </section>
+
+<section id="kg" class="tab"><div class="kpihead"><div><h2>3D spherical knowledge graph</h2><p class="sub">Drag to rotate, wheel to zoom (software-rendered, no WebGL). Click a node, or untick a node or edge in the list, to deselect it; deselected items are excluded from Graph RAG retrieval.</p></div>
+  <div><span id="kgstat" class="pill"></span> <button id="kgreset" class="ghost">Reselect all</button></div></div>
+  <div class="kgwrap"><div id="kgcanvas"></div><div id="kgside"></div></div></section>
+<section id="flow" class="tab"><div class="kpihead"><div><h2>LangGraph execution workflow</h2><p class="sub">Click a node or a conditional edge to bypass it (dashed). The next chat or compare run uses this setup. Router and synthesizer are required.</p></div>
+  <div><select id="flowsel"><option value="hybrid">Hybrid RAG graph</option><option value="graph">Graph RAG graph</option></select> <button id="flowreset" class="ghost">Enable all</button></div></div>
+  <div id="flowsvg"></div><div id="flowtrace" class="sub"></div></section>
+<section id="cmp" class="tab"><div class="kpihead"><div><h2>Hybrid RAG vs Graph RAG</h2><p class="sub">Runs the same query through both LangGraph pipelines at once.</p></div>
+  <form id="cmpform"><input id="cmpq" size="60" placeholder="Ask one question"> <label><input type="checkbox" id="cmpgen"> generate answers (LLM)</label> <button class="primary" id="cmpgo">Compare</button></form></div>
+  <div id="cmpchips" class="chips"></div><div id="cmpbody"></div></section>
+</div>
+
+<aside id="drawer" hidden>
+  <div class="drawerhead"><h2>Hyperparameters</h2><button id="closedrawer" class="ghost">✕</button></div>
+  <p class="sub">Editable fields apply to the next question. Greyed fields need a re-ingest.</p>
+  <div id="paramlist"></div>
+  <button id="reingest" class="primary wide">Re-ingest data</button>
+</aside>
+<div id="toast" hidden></div>
+<script src="/ui/app.js"></script><script src="/ui/cs.js"></script></body></html>

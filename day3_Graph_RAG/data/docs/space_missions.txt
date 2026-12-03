@@ -1,0 +1,3 @@
+Orion Systems operates a space division called Orion Aerospace, led by Commander Sofia Alvarez. Orion Aerospace launched the Kepler Wanderer probe in 2024 toward Mars.
+The Kepler Wanderer probe carries LiDAR sensors manufactured by Helix Sensors and is powered by batteries from Pulse Energy. The probe's navigation software uses the Meridian model developed by Atlas Labs.
+Sofia Alvarez trained at Quantum Bridge Institute before joining Orion Aerospace. The Kepler Wanderer mission is managed from Houston.

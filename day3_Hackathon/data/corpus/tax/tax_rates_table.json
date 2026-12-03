@@ -1,0 +1,129 @@
+{
+  "notice": "SYNTHETIC SAMPLE DOCUMENT - NOT REAL LEGAL TEXT. Section, rule and paragraph numbers are fictional.",
+  "title": "Reference Table - Direct and Indirect Tax Rates, Thresholds and Penalties (Synthetic)",
+  "doc_id": "TAX-003",
+  "records": [
+    {
+      "record_id": "TR-01",
+      "reference": "Section 194Z",
+      "nature": "TDS on digital services paid to non-residents - threshold and rate (original)",
+      "threshold_inr": 500000,
+      "rate_percent": 2,
+      "effective_from": "2022-04-01",
+      "effective_to": "2025-03-31",
+      "amendment_type": "original",
+      "source": "CBDT Circular 12/2024"
+    },
+    {
+      "record_id": "TR-02",
+      "reference": "Section 194Z (as amended)",
+      "nature": "TDS on digital services paid to non-residents - revised threshold",
+      "threshold_inr": 1000000,
+      "rate_percent": 2,
+      "effective_from": "2025-04-01",
+      "effective_to": null,
+      "amendment_type": "prospective",
+      "source": "Memorandum AM-03/2024"
+    },
+    {
+      "record_id": "TR-03",
+      "reference": "Explanation 2 to Section 194Z",
+      "nature": "Cloud hosting is a digital service (clarification)",
+      "threshold_inr": null,
+      "rate_percent": 2,
+      "effective_from": "2022-04-01",
+      "effective_to": null,
+      "amendment_type": "retrospective_clarification",
+      "source": "CBDT Circular 12/2024"
+    },
+    {
+      "record_id": "TR-04",
+      "reference": "Section 201Z",
+      "nature": "Interest on failure to deduct tax",
+      "threshold_inr": null,
+      "rate_percent": 1,
+      "unit": "per month",
+      "effective_from": "2022-04-01",
+      "effective_to": null,
+      "amendment_type": "original",
+      "source": "CBDT Circular 12/2024"
+    },
+    {
+      "record_id": "TR-05",
+      "reference": "Section 271Z",
+      "nature": "Penalty for failure to deduct tax - 100 percent of tax not deducted",
+      "threshold_inr": null,
+      "rate_percent": 100,
+      "effective_from": "2022-04-01",
+      "effective_to": "2025-03-31",
+      "amendment_type": "original",
+      "source": "CBDT Circular 12/2024"
+    },
+    {
+      "record_id": "TR-06",
+      "reference": "Section 271Z (as amended)",
+      "nature": "Penalty for first default cured within 30 days - 50 percent of tax not deducted",
+      "threshold_inr": null,
+      "rate_percent": 50,
+      "effective_from": "2025-04-01",
+      "effective_to": null,
+      "amendment_type": "prospective",
+      "source": "Memorandum AM-03/2024"
+    },
+    {
+      "record_id": "TR-07",
+      "reference": "Rule 37Z / Form 26Z",
+      "nature": "Quarterly TDS statement due 31 days after quarter end",
+      "threshold_inr": null,
+      "rate_percent": null,
+      "effective_from": "2024-04-01",
+      "effective_to": null,
+      "amendment_type": "prospective",
+      "source": "CBDT Circular 12/2024"
+    },
+    {
+      "record_id": "TR-08",
+      "reference": "E-invoicing (GST)",
+      "nature": "Mandatory e-invoicing where aggregate turnover exceeds INR 5 crore",
+      "threshold_inr": 50000000,
+      "rate_percent": null,
+      "effective_from": "2025-04-01",
+      "effective_to": null,
+      "amendment_type": "prospective",
+      "source": "57th GST Council minutes"
+    },
+    {
+      "record_id": "TR-09",
+      "reference": "E-invoicing (GST) - earlier",
+      "nature": "Mandatory e-invoicing where aggregate turnover exceeds INR 10 crore",
+      "threshold_inr": 100000000,
+      "rate_percent": null,
+      "effective_from": "2023-08-01",
+      "effective_to": "2025-03-31",
+      "amendment_type": "original",
+      "source": "57th GST Council minutes"
+    },
+    {
+      "record_id": "TR-10",
+      "reference": "Rule 39S (ISD)",
+      "nature": "Mandatory ISD registration for distribution of common-service input tax credit",
+      "threshold_inr": null,
+      "rate_percent": null,
+      "effective_from": "2025-04-01",
+      "effective_to": null,
+      "amendment_type": "prospective",
+      "source": "57th GST Council minutes"
+    },
+    {
+      "record_id": "TR-11",
+      "reference": "Section 122Z",
+      "nature": "Penalty per invoice for failure to issue e-invoice: INR 10,000 or tax evaded, whichever is higher",
+      "threshold_inr": 10000,
+      "rate_percent": null,
+      "effective_from": "2025-04-01",
+      "effective_to": null,
+      "amendment_type": "prospective",
+      "source": "57th GST Council minutes"
+    }
+  ]
+}

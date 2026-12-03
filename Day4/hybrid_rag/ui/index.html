@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Healthcare Support Agent</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/ui/app.css"></head>
+<body>
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true">+</span><div><h1>Care Support Assistant</h1><small>Hybrid RAG · vector + keyword + knowledge graph</small></div></div>
+  <nav role="tablist">
+    <button data-tab="chat" class="on" role="tab">Assistant</button>
+    <button data-tab="kpi" role="tab">KPI dashboard</button>
+    <button data-tab="kb" role="tab">Knowledge sources</button>
+  </nav>
+  <div class="hdr-right">
+    <span id="keystatus" class="pill">checking…</span>
+    <button id="settingsbtn" class="ghost" title="Hyperparameters">⚙ Settings</button>
+    <button id="themebtn" class="ghost" title="Toggle theme" aria-label="Toggle theme">🌓</button>
+  </div>
+</header>
+
+<div id="app">
+  <section id="chat" class="tab on">
+    <div class="chatcol">
+      <div id="banner" hidden></div>
+      <div id="log">
+        <div id="welcome">
+          <div class="hero-ic">+</div>
+          <h2>How can I help today?</h2>
+          <p>Ask about coverage, appointments, medications or billing. Answers are grounded in our knowledge base and cite their sources.</p>
+          <div class="chips">
+            <button class="chip">Can I take ibuprofen with warfarin?</button>
+            <button class="chip">Is MRI covered under Plan Gold?</button>
+            <button class="chip">How do I reschedule an appointment?</button>
+            <button class="chip">What is the copay for warfarin?</button>
+          </div>
+        </div>
+      </div>
+      <form id="form">
+        <select id="mode" title="Retrieval mode"><option value="hybrid_rerank">Hybrid + rerank</option><option value="hybrid">Hybrid</option>
+          <option value="dense">Vector only</option><option value="bm25">Keyword only</option></select>
+        <input id="q" autocomplete="off" placeholder="Ask a question…" aria-label="Question">
+        <button id="send" class="primary">Send</button>
+      </form>
+      <p class="note">General information only, not medical advice. In an emergency call 911.</p>
+    </div>
+    <aside id="evidence"><div class="evhead"><h2>Evidence</h2><span id="timing"></span></div>
+      <div id="evlist" class="empty">Retrieved passages will appear here, with how each was found.</div></aside>
+  </section>
+
+  <section id="kpi" class="tab">
+    <div class="kpihead"><div><h2>Performance &amp; quality</h2><p class="sub">Offline evaluation plus live session metrics.</p></div>
+      <div><button id="loadbtn" class="ghost">Run load test</button> <button id="runeval" class="primary">Run offline eval</button></div></div>
+    <div id="kpibody"></div>
+  </section>
+
+<section id="kb" class="tab"><div class="kpihead"><div><h2>Knowledge sources</h2><p class="sub">What the assistant can answer from. Crawled pages are added with the crawl MCP, then re-ingested.</p></div>
+  <button id="kbreingest" class="primary">Re-ingest data</button></div><div id="kbbody"></div></section>
+</div>
+
+<aside id="drawer" hidden>
+  <div class="drawerhead"><h2>Hyperparameters</h2><button id="closedrawer" class="ghost">✕</button></div>
+  <p class="sub">Editable fields apply to the next question. Greyed fields need a re-ingest.</p>
+  <div id="paramlist"></div>
+  <button id="reingest" class="primary wide">Re-ingest data</button>
+</aside>
+<div id="toast" hidden></div>
+<script src="/ui/app.js"></script></body></html>

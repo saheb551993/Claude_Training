@@ -1,0 +1,161 @@
+{
+  "notice": "SYNTHETIC SAMPLE DOCUMENT - NOT REAL LEGAL TEXT. Section, rule and paragraph numbers are fictional.",
+  "documents": [
+    {
+      "doc_id": "TAX-001",
+      "file": "tax/cbdt_circular_12_2024.pdf",
+      "title": "CBDT Circular No. 12/2024 - TDS on Payments for Digital Services under Section 194Z",
+      "practice_area": "tax",
+      "doc_type": "circular",
+      "authority": "Central Board of Direct Taxes (CBDT)",
+      "issue_date": "2024-03-15",
+      "effective_date": "2024-03-15",
+      "amendment_type": "retrospective_clarification",
+      "synthetic": true
+    },
+    {
+      "doc_id": "TAX-002",
+      "file": "tax/gst_council_57th_minutes.pdf",
+      "title": "Minutes of the 57th GST Council Meeting - E-invoicing and Input Service Distributor Rules",
+      "practice_area": "tax",
+      "doc_type": "minutes",
+      "authority": "GST Council / Central Board of Indirect Taxes and Customs (CBIC)",
+      "issue_date": "2024-12-03",
+      "effective_date": "2025-04-01",
+      "amendment_type": "prospective",
+      "synthetic": true
+    },
+    {
+      "doc_id": "TAX-003",
+      "file": "tax/tax_rates_table.json",
+      "title": "Reference Table - Direct and Indirect Tax Rates, Thresholds and Penalties (Synthetic)",
+      "practice_area": "tax",
+      "doc_type": "table",
+      "authority": "Compiled from CBDT Circular 12/2024, Memorandum AM-03/2024 and 57th GST Council minutes",
+      "issue_date": "2024-12-03",
+      "effective_date": "2022-04-01",
+      "amendment_type": "mixed",
+      "synthetic": true
+    },
+    {
+      "doc_id": "TAX-004",
+      "file": "tax/finance_amendment_memo_am03_2024.docx",
+      "title": "Finance (Amendment) Memorandum AM-03/2024 - Revision of Section 194Z Threshold and Section 271Z Penalty",
+      "practice_area": "tax",
+      "doc_type": "memo",
+      "authority": "Ministry of Finance / Department of Revenue",
+      "issue_date": "2024-11-05",
+      "effective_date": "2025-04-01",
+      "amendment_type": "prospective",
+      "synthetic": true
+    },
+    {
+      "doc_id": "TAX-005",
+      "file": "tax/notice_of_demand_zenith_2024.docx",
+      "title": "Notice of Demand under Section 156Z - Zenith Components Private Limited (AY 2024-25)",
+      "practice_area": "tax",
+      "doc_type": "notice",
+      "authority": "Income Tax Department - Assessing Officer, Ward 3(1), New Delhi",
+      "issue_date": "2024-12-02",
+      "effective_date": "2024-12-02",
+      "amendment_type": "none",
+      "synthetic": true
+    },
+    {
+      "doc_id": "TAX-006",
+      "file": "tax/zenith_tds_compliance_sop_v2_1.docx",
+      "title": "Zenith Components Pvt Ltd - TDS Compliance Standard Operating Procedure v2.1",
+      "practice_area": "tax",
+      "doc_type": "sop",
+      "authority": "Zenith Components Private Limited - Finance Department (internal)",
+      "issue_date": "2023-01-01",
+      "effective_date": "2023-01-01",
+      "amendment_type": "none",
+      "synthetic": true
+    },
+    {
+      "doc_id": "GRC-001",
+      "file": "grc/rbi_kyc_master_direction.pdf",
+      "title": "Reserve Bank of India - Master Direction on Know Your Customer (KYC) and PMLA Obligations",
+      "practice_area": "grc",
+      "doc_type": "master_direction",
+      "authority": "Reserve Bank of India (RBI)",
+      "issue_date": "2025-02-20",
+      "effective_date": "2025-04-01",
+      "amendment_type": "prospective",
+      "synthetic": true
+    },
+    {
+      "doc_id": "GRC-002",
+      "file": "grc/sebi_brsr_guidelines.pdf",
+      "title": "SEBI Circular - Business Responsibility and Sustainability Reporting (BRSR) and BRSR Core",
+      "practice_area": "grc",
+      "doc_type": "circular",
+      "authority": "Securities and Exchange Board of India (SEBI)",
+      "issue_date": "2024-07-10",
+      "effective_date": "2024-04-01",
+      "amendment_type": "prospective",
+      "synthetic": true
+    },
+    {
+      "doc_id": "GRC-003",
+      "file": "grc/northbridge_controls_and_risk_register.docx",
+      "title": "Northbridge Finance Limited - Internal Controls Matrix and ISO 31000 Risk Register (Q3 FY2024-25)",
+      "practice_area": "grc",
+      "doc_type": "controls_matrix",
+      "authority": "Northbridge Finance Limited - Compliance and Internal Audit (internal)",
+      "issue_date": "2025-01-15",
+      "effective_date": "2025-01-15",
+      "amendment_type": "none",
+      "synthetic": true
+    },
+    {
+      "doc_id": "GRC-004",
+      "file": "grc/grc_penalty_schedule.csv",
+      "title": "Penalty Schedule - KYC, PMLA and SEBI Obligations (Synthetic)",
+      "practice_area": "grc",
+      "doc_type": "table",
+      "authority": "Compiled from RBI KYC Master Direction and SEBI BRSR circular",
+      "issue_date": "2025-02-20",
+      "effective_date": "2025-04-01",
+      "amendment_type": "prospective",
+      "synthetic": true
+    },
+    {
+      "doc_id": "DEAL-001",
+      "file": "deals/spa_project_falcon.docx",
+      "title": "Share Purchase Agreement - Project Falcon (Acme Global Holdings Pte Ltd / Zenith Components Pvt Ltd)",
+      "practice_area": "deals",
+      "doc_type": "spa",
+      "authority": "Parties to the agreement",
+      "issue_date": "2024-11-12",
+      "effective_date": "2024-11-12",
+      "amendment_type": "none",
+      "synthetic": true
+    },
+    {
+      "doc_id": "DEAL-002",
+      "file": "deals/fema_fcra_advisory_note.pdf",
+      "title": "Advisory Note - FEMA Foreign Investment Rules and FCRA (Project Falcon)",
+      "practice_area": "deals",
+      "doc_type": "advisory_note",
+      "authority": "Deal Advisory team (prepared for Project Falcon)",
+      "issue_date": "2024-10-30",
+      "effective_date": "2024-10-30",
+      "amendment_type": "none",
+      "synthetic": true
+    },
+    {
+      "doc_id": "DEAL-003",
+      "file": "deals/valuation_report_zenith.pdf",
+      "title": "Independent Valuation Report - Zenith Components Private Limited",
+      "practice_area": "deals",
+      "doc_type": "valuation_report",
+      "authority": "Prism Valuation Advisors LLP (Registered Valuer)",
+      "issue_date": "2024-10-25",
+      "effective_date": "2024-09-30",
+      "amendment_type": "none",
+      "synthetic": true
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><title>HyDE RAG</title>
+<style>
+body{font-family:system-ui;max-width:900px;margin:30px auto;padding:0 16px;color:#222}
+nav button{padding:8px 18px;border:0;background:#eee;cursor:pointer;border-radius:6px 6px 0 0}
+nav button.on{background:#3b5bdb;color:#fff}
+section{display:none;border:1px solid #ddd;padding:18px;border-radius:0 6px 6px 6px}section.on{display:block}
+.card{border:1px solid #ddd;border-radius:8px;padding:12px;margin:12px 0}
+.bar{height:10px;background:#eee;border-radius:5px}.bar i{display:block;height:100%;background:#2f9e44;border-radius:5px}
+textarea,input[type=text]{width:100%;padding:8px;box-sizing:border-box}
+.drop{border:2px dashed #aaa;padding:30px;text-align:center;border-radius:8px}
+small{color:#666}pre{white-space:pre-wrap}
+</style></head><body>
+<h2>HyDE RAG</h2>
+<nav><button data-t="up" class="on">Upload</button><button data-t="ask">Ask</button><button data-t="hy">Hypotheses</button></nav>
+<section id="up" class="on">
+ <div class="drop"><input type="file" id="f" multiple accept=".txt,.md,.pdf"><br><br><button onclick="upload()">Upload</button>
+ <button onclick="resetAll()">Clear all</button></div><p id="ust"></p><ul id="dl"></ul></section>
+<section id="ask"><input type="text" id="q" placeholder="Ask a question about your documents" onkeydown="if(event.key=='Enter')ask()">
+ <p><button onclick="ask()">Ask</button> <span id="st"></span></p><h3>Answer</h3><pre id="ans"></pre><h4>Sources</h4><div id="src"></div></section>
+<section id="hy"><p id="hn"><small>Ask a question first.</small></p><div id="hl"></div></section>
+<script>
+const $=id=>document.getElementById(id), esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+function tab(t){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==t))}
+async function list(){const d=await (await fetch('/docs-list')).json();$('dl').innerHTML=d.map(x=>`<li>${esc(x.name)} <small>(${x.chunks} chunks)</small></li>`).join('')}
+async function upload(){const fs=$('f').files;if(!fs.length)return;const fd=new FormData();for(const f of fs)fd.append('files',f);
+ $('ust').textContent='Uploading…';const r=await fetch('/upload',{method:'POST',body:fd});$('ust').textContent=r.ok?'Uploaded ✓':'Upload failed';list()}
+async function resetAll(){await fetch('/reset',{method:'DELETE'});list()}
+async function ask(){$('st').textContent='Thinking… (generating hypotheses)';
+ const r=await fetch('/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:$('q').value})});
+ const d=await r.json();if(!r.ok){$('st').textContent=d.detail;return}$('st').textContent='';
+ $('ans').textContent=d.answer;$('src').innerHTML=d.sources.map((s,i)=>`<div class="card"><small>[${i+1}] ${esc(s.source)} · sim ${s.score.toFixed(2)}</small><br>${esc(s.text)}</div>`).join('');
+ $('hn').textContent='';$('hl').innerHTML=d.hypotheses.map((h,i)=>`<div class="card"><b>Hypothesis ${i+1}</b> — confidence ${h.confidence}%
+ <div class="bar"><i style="width:${h.confidence}%"></i></div><small>grounding in your data ${h.grounding}% · model self-rating ${h.model_confidence}%</small>
+ <p>${esc(h.text)}</p><details><summary>Supporting evidence</summary>${h.evidence.map(e=>`<p><small>${esc(e.source)} · ${e.score.toFixed(2)}</small><br>${esc(e.text)}</p>`).join('')}</details></div>`).join('');
+ tab('hy')}
+list();
+</script></body></html>

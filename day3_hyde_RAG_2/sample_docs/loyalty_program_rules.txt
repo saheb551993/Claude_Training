@@ -1,0 +1,9 @@
+SAMPLE DOCUMENT (fictional) - Northgate Rewards Loyalty Program Rules
+
+1. Earning. Members earn 1 point per litre of fuel and 1 point per 1 dollar spent in store. Premium grade fuel earns double points.
+
+2. Redemption. 100 points redeem for a 5 cents per litre fuel discount, up to a maximum of 60 litres per transaction. Points cannot be redeemed for tobacco, alcohol or lottery products.
+
+3. Expiry. Points expire 12 months after the date they were earned. Members are emailed 30 days before expiry.
+
+4. Fraud. Accounts with more than 5 fuel transactions in one day are flagged for review and may be suspended. Points are not transferable between accounts.

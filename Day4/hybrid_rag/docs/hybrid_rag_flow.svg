@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="980" viewBox="0 0 1500 980" font-family="Helvetica, Arial, sans-serif">
+<defs>
+<marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#475569"/></marker>
+<marker id="r" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#b91c1c"/></marker>
+<style>
+.t{font-size:15px;font-weight:700;fill:#0f172a}.s{font-size:12.5px;fill:#334155}.h{font-size:19px;font-weight:700;fill:#0f172a}
+.b{fill:#fff;stroke:#475569;stroke-width:1.5}.ar{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#a)}
+.rd{stroke:#b91c1c;stroke-width:2;fill:none;marker-end:url(#r);stroke-dasharray:6 4}
+</style></defs>
+<rect width="1500" height="980" fill="#f8fafc"/>
+<text x="40" y="45" font-size="26" font-weight="700" fill="#0f172a">Healthcare Hybrid RAG: how it answers a support question</text>
+<text x="40" y="70" class="s" font-size="14">Local pipeline: vector (Chroma) + keyword (BM25) + knowledge graph (NetworkX) + cross-encoder rerank. Synthetic data only, no real PHI.</text>
+
+<!-- OFFLINE -->
+<rect x="30" y="95" width="1440" height="270" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+<text x="50" y="125" class="h">1. Build the index (offline: run_demo.py --build)</text>
+
+<rect x="50" y="145" width="210" height="190" rx="8" class="b"/>
+<text x="65" y="170" class="t">Knowledge sources</text>
+<text x="65" y="193" class="s">faq.csv / faq.md</text><text x="65" y="211" class="s">policy.txt, policy_silver.txt</text>
+<text x="65" y="229" class="s">services_faq.md</text><text x="65" y="247" class="s">drug_info.json</text>
+<text x="65" y="265" class="s">PDF / HTML / images (loaders)</text>
+<rect x="62" y="280" width="186" height="44" rx="6" fill="#fef3c7" stroke="#d97706"/>
+<text x="70" y="298" class="s" font-weight="700">Web crawl (MCP, optional)</text><text x="70" y="314" class="s">medlineplus.gov, cdc.gov only</text>
+
+<rect x="300" y="145" width="200" height="190" rx="8" class="b"/>
+<text x="315" y="170" class="t">Ingest</text>
+<text x="315" y="193" class="s">Load each file type</text><text x="315" y="211" class="s">PII redaction (regex)</text>
+<text x="315" y="229" class="s">Tag doc_type: faq / policy</text><text x="315" y="247" class="s">Crawled text = untrusted</text>
+
+<rect x="540" y="145" width="210" height="190" rx="8" class="b"/>
+<text x="555" y="170" class="t">Chunking</text>
+<text x="555" y="193" class="s">~400 tokens, semantic split</text><text x="555" y="211" class="s">Prefix "Doc title &gt;" breadcrumb</text>
+<text x="555" y="229" class="s">(keeps Plan Gold vs Silver</text><text x="555" y="247" class="s">apart)</text>
+
+<rect x="790" y="145" width="330" height="55" rx="8" class="b"/>
+<text x="805" y="168" class="t">Dense vectors (Chroma, cosine)</text><text x="805" y="187" class="s">BAAI/bge-base-en-v1.5 embeddings</text>
+<rect x="790" y="212" width="330" height="55" rx="8" class="b"/>
+<text x="805" y="235" class="t">Sparse index (BM25)</text><text x="805" y="254" class="s">stemmed, keeps negations (k1=1.5, b=0.75)</text>
+<rect x="790" y="279" width="330" height="56" rx="8" class="b"/>
+<text x="805" y="302" class="t">Knowledge graph (NetworkX)</text><text x="805" y="321" class="s">entities (drugs, plans) linked to chunks</text>
+
+<rect x="1160" y="190" width="285" height="90" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="1180" y="222" class="t">store/ (saved index)</text><text x="1180" y="244" class="s">Loaded by server.py at startup</text><text x="1180" y="262" class="s">Rebuild after data/chunking changes</text>
+
+<path class="ar" d="M260 240 H300"/><path class="ar" d="M500 240 H540"/>
+<path class="ar" d="M750 240 H770 V172 H790"/><path class="ar" d="M750 240 H790"/><path class="ar" d="M750 240 H770 V307 H790"/>
+<path class="ar" d="M1120 172 H1140 V235 H1160"/><path class="ar" d="M1120 240 H1160"/><path class="ar" d="M1120 307 H1140 V245 H1160"/>
+
+<!-- ONLINE -->
+<rect x="30" y="385" width="1440" height="570" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+<text x="50" y="415" class="h">2. Answer a question (online: server.py UI + API on localhost:8000)</text>
+
+<rect x="50" y="440" width="170" height="80" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+<text x="65" y="470" class="t">User question</text><text x="65" y="490" class="s">"Does Plan Gold cover</text><text x="65" y="506" class="s">my MRI?"</text>
+
+<rect x="270" y="440" width="230" height="80" rx="8" class="b"/>
+<text x="285" y="465" class="t">Guardrails (input)</text><text x="285" y="485" class="s">Scrub PII from the query</text><text x="285" y="503" class="s">Emergency / suicide check</text>
+
+<rect x="270" y="570" width="230" height="75" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="285" y="595" class="t" fill="#7f1d1d">Escalate, no retrieval</text><text x="285" y="615" class="s">"Call 911 / ER now"</text><text x="285" y="632" class="s">+ 988 if self-harm</text>
+<path class="rd" d="M385 520 V570"/><text x="395" y="550" class="s" fill="#b91c1c">emergency</text>
+
+<rect x="550" y="440" width="190" height="80" rx="8" class="b"/>
+<text x="565" y="465" class="t">Query expansion</text><text x="565" y="485" class="s">Abbreviations / lay terms</text><text x="565" y="503" class="s">to corpus vocabulary</text>
+
+<rect x="790" y="430" width="250" height="52" rx="8" class="b"/>
+<text x="805" y="453" class="t">Dense search</text><text x="805" y="471" class="s">query embedding, top 30</text>
+<rect x="790" y="490" width="250" height="52" rx="8" class="b"/>
+<text x="805" y="513" class="t">BM25 keyword search</text><text x="805" y="531" class="s">exact terms, top 30</text>
+<rect x="790" y="550" width="250" height="52" rx="8" class="b"/>
+<text x="805" y="573" class="t">Graph expansion</text><text x="805" y="591" class="s">entities, 2 hops, +0.02 boost</text>
+
+<rect x="1090" y="450" width="170" height="130" rx="8" class="b"/>
+<text x="1105" y="478" class="t">RRF fusion</text><text x="1105" y="500" class="s">Merge ranked lists</text><text x="1105" y="518" class="s">(k=60, equal weights)</text><text x="1105" y="536" class="s">+ graph boost</text>
+<text x="1105" y="556" class="s">Top 20 candidates</text>
+
+<rect x="1300" y="450" width="150" height="130" rx="8" class="b"/>
+<text x="1315" y="478" class="t">Cross-encoder</text><text x="1315" y="496" class="t">rerank</text><text x="1315" y="518" class="s">bge-reranker-base</text><text x="1315" y="536" class="s">scores 0 to 1,</text><text x="1315" y="554" class="s">keep top 5</text>
+
+<path class="ar" d="M220 480 H270"/><path class="ar" d="M500 480 H550"/>
+<path class="ar" d="M740 480 H765 V456 H790"/><path class="ar" d="M740 480 H765 V516 H790"/><path class="ar" d="M740 480 H765 V576 H790"/>
+<path class="ar" d="M1040 456 H1065 V500 H1090"/><path class="ar" d="M1040 516 H1090"/><path class="ar" d="M1040 576 H1065 V530 H1090"/>
+<path class="ar" d="M1260 515 H1300"/>
+<path d="M1120 340 V430" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#a)"/>
+<text x="1130" y="400" class="s" fill="#1d4ed8">search the saved index</text>
+
+<!-- decision -->
+<path d="M1375 580 V640 H1000" class="ar"/>
+<polygon points="880,625 1000,665 880,705 760,665" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+<text x="880" y="660" class="t" text-anchor="middle">Best score</text><text x="880" y="679" class="t" text-anchor="middle">&#8805; 0.3 ?</text>
+<text x="1010" y="700" class="s">(or top hit is #1 in both</text><text x="1010" y="716" class="s">dense and BM25)</text>
+
+<rect x="440" y="770" width="260" height="75" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+<text x="455" y="795" class="t" fill="#7f1d1d">Abstain</text><text x="455" y="815" class="s">"Not in our knowledge base,</text><text x="455" y="832" class="s">please contact support staff"</text>
+<path class="rd" d="M760 665 H570 V770"/><text x="720" y="655" class="s" fill="#b91c1c" text-anchor="middle">no</text>
+
+<rect x="780" y="770" width="300" height="100" rx="8" class="b"/>
+<text x="795" y="795" class="t">LLM via OpenRouter</text><text x="795" y="815" class="s">Prompt = system rules + top-5 chunks</text><text x="795" y="833" class="s">inside &lt;context&gt; (untrusted data),</text><text x="795" y="851" class="s">temperature 0, cites [source]</text>
+<path class="ar" d="M880 705 V770"/><text x="890" y="742" class="s" fill="#15803d" font-weight="700">yes</text>
+
+<rect x="1120" y="770" width="190" height="100" rx="8" class="b"/>
+<text x="1135" y="795" class="t">Output guard</text><text x="1135" y="815" class="s">Block personal dosing</text><text x="1135" y="833" class="s">advice, add medical</text><text x="1135" y="851" class="s">disclaimer</text>
+<path class="ar" d="M1080 820 H1120"/>
+
+<rect x="1130" y="880" width="320" height="60" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+<text x="1145" y="905" class="t">Answer + cited sources</text><text x="1145" y="925" class="s">Streamed to the web UI</text>
+<path class="ar" d="M1215 870 V880"/>
+<rect x="780" y="885" width="300" height="55" rx="8" fill="#fef3c7" stroke="#d97706"/>
+<text x="795" y="908" class="s" font-weight="700">No API key / LLM down:</text><text x="795" y="926" class="s">show the raw retrieved chunks instead</text>
+<path d="M930 870 V885" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<path d="M1080 912 H1130" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#a)"/>
+
+<rect x="50" y="680" width="330" height="160" rx="8" fill="#fff" stroke="#94a3b8" stroke-dasharray="4 3"/>
+<text x="65" y="705" class="t">Quality checks (eval/run_eval.py)</text>
+<text x="65" y="727" class="s">Golden Q&amp;A set (qa_set.jsonl)</text><text x="65" y="745" class="s">Recall of the expected answer text</text>
+<text x="65" y="763" class="s">Out-of-scope questions must abstain</text><text x="65" y="781" class="s">Emergency questions must escalate</text><text x="65" y="799" class="s">Full run adds LLM, WER, load test</text><text x="65" y="821" class="s">pytest runs the same pipeline</text>
+</svg>

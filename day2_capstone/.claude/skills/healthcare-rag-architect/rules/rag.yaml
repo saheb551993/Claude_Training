@@ -1,0 +1,31 @@
+- id: RAG-001
+  severity: high
+  kind: ast
+  check: nonzero_temperature
+  description: LLM call with temperature other than 0
+  scope: ['src/*.py', 'app.py']
+  fix: Pin temperature to 0 for determinism.
+
+- id: RAG-002
+  severity: high
+  kind: check
+  check: config_invariants
+  description: Config defaults violate pipeline invariants (overlap 10-15%, L2 normalize, abstain 0.40, temperature 0)
+  scope: ['src/healthrag/config.py']
+  fix: Restore the invariant defaults in src/healthrag/config.py.
+
+- id: RAG-003
+  severity: high
+  kind: check
+  check: required_assets
+  description: Required deterministic assets missing (disclaimer, refusal and greeting templates, synonym map)
+  scope: ['src/healthrag/prompts/*', 'data/synonyms/*']
+  fix: Restore the missing asset; the index build and generator refuse to run without them.
+
+- id: RAG-004
+  severity: medium
+  kind: check
+  check: prompt_versions
+  description: Prompt files must carry a version suffix (name.vN.ext)
+  scope: ['src/healthrag/prompts/*']
+  fix: Rename the prompt file with a .vN suffix and record the change in CHANGELOG.md.

@@ -1,0 +1,86 @@
+{
+ "drugs": [
+  {
+   "name": "warfarin",
+   "treats": [
+    "atrial fibrillation",
+    "blood clots"
+   ],
+   "contraindicated_with": [
+    "ibuprofen",
+    "aspirin"
+   ],
+   "info": "Warfarin is an anticoagulant. Avoid combining warfarin with ibuprofen or aspirin because bleeding risk increases. Ask your pharmacist before any over-the-counter pain reliever."
+  },
+  {
+   "name": "ibuprofen",
+   "treats": [
+    "pain",
+    "fever"
+   ],
+   "contraindicated_with": [
+    "warfarin"
+   ],
+   "info": "Ibuprofen is an NSAID used for pain and fever. It can raise bleeding risk and should not be combined with warfarin without clinician approval."
+  },
+  {
+   "name": "metformin",
+   "treats": [
+    "type 2 diabetes"
+   ],
+   "contraindicated_with": [],
+   "info": "Metformin is used for type 2 diabetes. Take with meals to reduce stomach upset. Report persistent vomiting to your clinician."
+  },
+  {
+   "name": "lisinopril",
+   "treats": [
+    "high blood pressure"
+   ],
+   "contraindicated_with": [
+    "potassium supplements"
+   ],
+   "info": "Lisinopril is an ACE inhibitor for high blood pressure. It can cause a dry cough. Do not use potassium supplements or salt substitutes with lisinopril unless your clinician approves. Do not take lisinopril during pregnancy."
+  },
+  {
+   "name": "atorvastatin",
+   "treats": [
+    "high cholesterol"
+   ],
+   "contraindicated_with": [
+    "grapefruit juice"
+   ],
+   "info": "Atorvastatin lowers cholesterol. Avoid large amounts of grapefruit juice. Report unexplained muscle pain or weakness to your clinician."
+  },
+  {
+   "name": "amoxicillin",
+   "treats": [
+    "bacterial infections"
+   ],
+   "contraindicated_with": [],
+   "info": "Amoxicillin is a penicillin antibiotic. Finish the full course even if you feel better. Tell your clinician if you have a penicillin allergy."
+  },
+  {
+   "name": "acetaminophen",
+   "treats": [
+    "pain",
+    "fever"
+   ],
+   "contraindicated_with": [
+    "alcohol"
+   ],
+   "info": "Acetaminophen treats pain and fever. Do not exceed the maximum daily amount on the label and avoid alcohol. It is generally the preferred over-the-counter pain reliever for people taking warfarin, but check with your pharmacist."
+  },
+  {
+   "name": "aspirin",
+   "treats": [
+    "pain",
+    "heart attack prevention"
+   ],
+   "contraindicated_with": [
+    "warfarin",
+    "ibuprofen"
+   ],
+   "info": "Aspirin is used for pain and to lower clot risk. Aspirin increases bleeding risk when combined with warfarin or ibuprofen. Children and teenagers should not take aspirin for viral illness."
+  }
+ ]
+}

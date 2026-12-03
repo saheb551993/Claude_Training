@@ -1,0 +1,12 @@
+logs/
+data/index/
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.coverage
+.ruff_cache/
+.cache/
+*.egg-info/

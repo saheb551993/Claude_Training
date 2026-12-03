@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PwC India Multi-RAG Benchmark</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/vendor/marked.min.js"></script>
+<style>
+:root{--o:#D04A02;--d:#1b1b1b;--g:#f4f4f4;--b:#ddd;--ok:#2e7d32;--mut:#666}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#fff;color:var(--d);font-size:14px}
+header{background:var(--d);color:#fff;padding:12px 24px;display:flex;align-items:center;gap:14px;border-bottom:4px solid var(--o)}
+header h1{font-size:18px;margin:0;font-weight:600}
+header small{color:#bbb}
+nav{display:flex;background:#fff;border-bottom:1px solid var(--b);padding:0 16px;overflow-x:auto}
+nav button{background:none;border:0;padding:12px 16px;font-size:14px;cursor:pointer;border-bottom:3px solid transparent;color:var(--mut);white-space:nowrap}
+nav button.on{color:var(--o);border-bottom-color:var(--o);font-weight:600}
+main{padding:18px 24px;max-width:1300px;margin:0 auto}
+.tab{display:none}.tab.on{display:block}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+select,input[type=text],button.btn{padding:8px 10px;border:1px solid var(--b);border-radius:4px;font-size:14px;background:#fff}
+input[type=text]{flex:1;min-width:260px}
+button.btn{background:var(--o);color:#fff;border-color:var(--o);cursor:pointer}
+button.btn:disabled{opacity:.5;cursor:wait}
+button.alt{background:#fff;color:var(--o)}
+.card{border:1px solid var(--b);border-radius:6px;padding:14px;background:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:18px}
+.cards .card h3{margin:0 0 4px;font-size:12px;text-transform:uppercase;color:var(--mut);letter-spacing:.04em}
+.cards .card .v{font-size:26px;font-weight:700;color:var(--o)}
+.cards .card .s{font-size:12px;color:var(--mut)}
+#chat{border:1px solid var(--b);border-radius:6px;min-height:280px;max-height:55vh;overflow:auto;padding:12px;background:var(--g);margin-bottom:12px}
+.msg{margin:0 0 14px;padding:10px 14px;border-radius:6px;background:#fff;border:1px solid var(--b)}
+.msg.u{background:var(--d);color:#fff;border-color:var(--d);margin-left:15%}
+.msg.err{border-color:#c62828;color:#c62828}
+.msg .md p:first-child{margin-top:0}.msg .md table{border-collapse:collapse}.msg .md td,.msg .md th{border:1px solid var(--b);padding:4px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--o);color:var(--o);border-radius:12px;padding:2px 10px;font-size:12px;cursor:pointer;background:#fff}
+.snip{display:none;font-size:12px;background:var(--g);border-left:3px solid var(--o);padding:6px 10px;margin-top:6px;white-space:pre-wrap}
+.snip.on{display:block}
+.meta{font-size:12px;color:var(--mut);margin-top:8px}
+.drop{border:2px dashed var(--o);border-radius:6px;padding:14px;text-align:center;color:var(--mut);margin-bottom:12px;cursor:pointer}
+.drop.over{background:#fff3ec}
+.samples button{margin:0 6px 6px 0;font-size:12px;padding:5px 10px;border:1px solid var(--b);background:#fff;border-radius:14px;cursor:pointer;text-align:left}
+.samples button:hover{border-color:var(--o);color:var(--o)}
+table.t{border-collapse:collapse;width:100%;margin-bottom:18px}
+table.t th{background:var(--d);color:#fff;text-align:left;padding:8px 10px;font-size:12px;text-transform:uppercase}
+table.t td{border-bottom:1px solid var(--b);padding:8px 10px;vertical-align:top}
+td.best{background:#e8f5e9;font-weight:700;color:var(--ok)}
+h2{font-size:16px;border-left:4px solid var(--o);padding-left:8px;margin:20px 0 10px}
+#graph{height:68vh;border:1px solid var(--b);border-radius:6px;background:#0d0d12}
+.gwrap{display:flex;gap:12px;min-width:0}#graph{min-width:0;overflow:hidden}.gside{width:230px;flex:none}
+.leg{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:13px}.dot{width:11px;height:11px;border-radius:50%}
+svg text{font-size:12px;fill:#fff;pointer-events:none}
+.wnode{cursor:pointer}.wnode.off rect{fill:#bbb!important}.wnode.off text{text-decoration:line-through}
+.wedge{cursor:pointer;stroke:var(--d);stroke-width:2;fill:none}.wedge.off{stroke:#ccc;stroke-dasharray:5 4}
+.bar{height:16px;background:var(--o);border-radius:2px;min-width:2px}.bar.h{background:#8a8a8a}.bar.g{background:var(--d)}
+.bars td{border:0;padding:3px 8px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--b);border-top-color:var(--o);border-radius:50%;animation:s 1s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+details{margin:2px 0}summary{cursor:pointer;color:var(--o)}
+.note{color:var(--mut);font-size:13px}
+/* ---- v2 UI ---- */
+#chat{background:#fff;border:1px solid var(--b);min-height:300px;max-height:60vh;padding:18px 20px}
+.empty{text-align:center;color:var(--mut);padding:18px 0}
+.empty h3{margin:0 0 4px;color:var(--d);font-size:17px}
+.empty .cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:16px;text-align:left}
+.sq{border:1px solid var(--b);border-radius:8px;padding:10px 12px;cursor:pointer;background:#fff;font-size:13px;line-height:1.35}
+.sq:hover{border-color:var(--o);box-shadow:0 1px 6px rgba(208,74,2,.15)}
+.sq b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--o);margin-bottom:3px}
+.msg.u{margin:0 0 16px auto;max-width:70%;background:var(--d);border-radius:14px 14px 2px 14px;padding:9px 14px}
+.ans{margin:0 0 22px;max-width:860px}
+.ahead{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#fff;padding:3px 9px;border-radius:10px;background:var(--o)}
+.badge.hyde{background:#6b6b6b}.badge.standard{background:#2f5d8a}.badge.graph{background:var(--o)}
+.pill{font-size:12px;color:var(--mut);background:var(--g);border-radius:10px;padding:2px 9px}
+.ans .md{line-height:1.6;font-size:14.5px}
+.ans .md h1,.ans .md h2,.ans .md h3{font-size:15px;margin:16px 0 6px;color:var(--d)}
+.ans .md h1{font-size:16px}
+.ans .md p{margin:6px 0}.ans .md ul,.ans .md ol{margin:6px 0;padding-left:22px}.ans .md li{margin:3px 0}
+.ans .md table{border-collapse:collapse;margin:8px 0;font-size:13px;width:100%}
+.ans .md th{background:var(--g);text-align:left}.ans .md td,.ans .md th{border:1px solid var(--b);padding:5px 9px;vertical-align:top}
+.ans .md hr{display:none}
+a.cite{display:inline-block;min-width:16px;text-align:center;font-size:10.5px;font-weight:700;color:#fff;background:var(--o);border-radius:8px;padding:0 4px;margin:0 1px;line-height:16px;vertical-align:text-top;cursor:pointer;text-decoration:none}
+a.cite:hover{background:var(--d)}
+.foot{font-size:12px;color:var(--mut);border-top:1px solid var(--b);margin-top:12px;padding-top:6px}
+details.src,details.perf{margin-top:8px;border:1px solid var(--b);border-radius:6px;background:#fafafa}
+details.src>summary,details.perf>summary{padding:7px 12px;font-size:13px;color:var(--d);font-weight:600}
+details.src ol{margin:0;padding:4px 12px 10px 34px}
+details.src li{font-size:13px;margin:5px 0;cursor:pointer;line-height:1.35}
+details.src li:hover{color:var(--o)}details.src li.hl{background:#fff3ec;border-radius:4px}
+details.src li small{color:var(--mut)}
+details.src .snip{display:none;margin:4px 0 6px -10px}details.src li.open .snip{display:block}
+.perfrow{display:flex;gap:8px;flex-wrap:wrap;padding:4px 12px 10px}
+.perfrow span{background:#fff;border:1px solid var(--b);border-radius:6px;padding:4px 10px;font-size:12px}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}
+.ctl label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:3px}
+.ctl label.chk{flex-direction:row;align-items:center;gap:6px;color:var(--d);font-size:13px;padding-bottom:8px}
+.drop{padding:7px 12px;font-size:13px;margin:0 0 10px}
+#send{padding:9px 22px}
+/* graph tab */
+.gwrap{display:flex;gap:14px;min-width:0}
+.gside{width:300px;flex:none;max-height:72vh;overflow:auto;font-size:13px}
+.gside h4{margin:12px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.gside input[type=text]{min-width:0;width:100%;padding:6px 8px}
+.leg{cursor:pointer;user-select:none}.leg.off{opacity:.35;text-decoration:line-through}.leg small{color:var(--mut);margin-left:auto}
+.ent{display:flex;justify-content:space-between;gap:6px;padding:3px 0;cursor:pointer;border-bottom:1px dashed #eee}
+.ent:hover{color:var(--o)}.ent small{color:var(--mut)}
+#gdetail{border:1px solid var(--b);border-radius:6px;padding:8px 10px;background:#fafafa;min-height:60px}
+#gdetail .rel{font-size:12px;color:var(--mut);margin:2px 0}
+.gtoolbar{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+/* workflow tab */
+.wfcard{padding:10px;background:#fbfbfd}
+#wf{width:100%;height:auto;display:block}
+.wn{cursor:pointer}.wn rect.card{fill:#fff;stroke:#d5d5dd;stroke-width:1.2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.12))}
+.wn:hover rect.card{stroke:var(--o);stroke-width:1.8}
+.wn text{fill:var(--d);pointer-events:none}.wn .t1{font-size:13px;font-weight:700}.wn .t2{font-size:10.5px;fill:#666}
+.wn .stp{fill:#fff;font-size:10px;font-weight:700}
+.wn.off rect.card{fill:#eee;stroke:#ccc}.wn.off text{fill:#999}.wn.off .t1{text-decoration:line-through}
+.wn .offtag{fill:#c62828!important;font-size:9.5px;font-weight:700}
+.we{fill:none;stroke:#8a8fa3;stroke-width:2;cursor:pointer;stroke-dasharray:6 5;animation:flow 1.2s linear infinite}
+.we.loop{stroke:var(--o)}.we.off{stroke:#ccc;animation:none;stroke-dasharray:3 5}
+.hit{fill:none;stroke:transparent;stroke-width:16;cursor:pointer}
+.loopl{font-size:11px;fill:var(--o)!important;font-weight:600}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.wlegend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:10px 2px 0}
+.wlegend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.msg.a{border:0;background:none;padding:0;margin:0}
+.wn .t2{font-size:11px}
+#chat{position:relative}
+#gdetail .rel{overflow-wrap:anywhere}
+#gstatus{border-radius:6px;padding:8px 12px;margin:0 0 10px;font-size:13px}
+#gstatus.ok{background:#e8f5e9;color:#1b5e20}#gstatus.warn{background:#fff4e5;color:#8a4b00;border:1px solid #ffd9a8}
+.steps{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:0 0 8px}
+.steps b{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--o);color:#fff;align-items:center;justify-content:center;font-size:12px;margin-right:6px}
+button.xbtn{width:100%;padding:9px;margin:8px 0 4px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;background:#fff}
+button.xbtn.exc{border:2px solid #c62828;color:#c62828}button.xbtn.exc:hover{background:#fdecea}
+button.xbtn.inc{border:2px solid #2e7d32;color:#2e7d32}button.xbtn.inc:hover{background:#e8f5e9}
+button.mini{border:1px solid var(--b);background:#fff;border-radius:4px;font-size:11px;padding:1px 6px;cursor:pointer;color:#c62828;margin-left:6px;white-space:nowrap}
+button.mini.back{color:#2e7d32}
+.xchip{display:inline-flex;align-items:center;background:#fdecea;border:1px solid #f3b9b3;color:#8e1b12;border-radius:12px;padding:2px 4px 2px 9px;margin:2px 4px 2px 0;font-size:12px}
+.xchip button{border:0;background:none;cursor:pointer;color:#2e7d32;font-weight:700;margin-left:4px}
+/* ---- settings + telemetry + compare ---- */
+.hpgrid{display:grid;grid-template-columns:3fr 2fr;gap:14px;margin-bottom:12px}
+@media(max-width:900px){.hpgrid{grid-template-columns:1fr}}
+.hpgrid h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.hpf{display:grid;grid-template-columns:1fr 84px;gap:2px 12px;align-items:center;padding:7px 0;border-bottom:1px solid #f0f0f0}
+.hpf:last-child{border-bottom:0}.hpf label{font-weight:600;font-size:13px}.hpf small{grid-column:1;color:var(--mut);font-size:12px}
+.hpf input{grid-column:2;grid-row:1/3;width:84px;padding:6px 8px;border:1px solid var(--b);border-radius:4px;font-size:14px;text-align:right}
+.hpf input.dirty{border-color:var(--o);background:#fff8f3}.hpf input.bad{border-color:#c62828;background:#fdecea}
+.hpwarn{background:#fff4e5;border:1px solid #ffd9a8;color:#8a4b00;border-radius:6px;padding:8px 10px;font-size:13px;margin-top:8px}
+.hpok{background:#e8f5e9;color:#1b5e20;border-radius:6px;padding:8px 10px;font-size:13px;margin-top:8px}
+.prog{height:14px;background:#eee;border-radius:7px;overflow:hidden;margin:8px 0 4px}.prog>div{height:100%;background:var(--o);transition:width .5s}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:10px}
+.kpis .card h3{margin:0 0 4px;font-size:12px;text-transform:uppercase;color:var(--mut);letter-spacing:.04em}
+.kpis .v{font-size:26px;font-weight:700;color:var(--o)}.kpis .s{font-size:12px;color:var(--mut);margin-top:3px}
+.stack{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0 4px;background:#eee}
+.stack i{display:block;height:100%}
+.lg{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--mut)}.lg b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.seg{display:flex;gap:0;margin-bottom:14px}.seg button{flex:1;max-width:340px;padding:10px 14px;border:1px solid var(--b);background:#fff;cursor:pointer;font-size:14px;color:var(--mut)}
+.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0;border-left:0}
+.seg button.on{background:var(--o);border-color:var(--o);color:#fff;font-weight:600}
+.cmpgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+@media(max-width:1000px){.cmpgrid{grid-template-columns:1fr}}
+.cmpgrid .card{padding:12px}.cmpans{max-height:440px;overflow:auto;border-top:1px solid var(--b);margin-top:8px;padding-top:6px;font-size:13.5px}
+table.mini2{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}table.mini2 td{padding:3px 0;border-bottom:1px solid #f2f2f2}table.mini2 td:last-child{text-align:right;font-weight:600}
+.win{background:#e8f5e9;color:#1b5e20;border-radius:8px;padding:1px 7px;font-size:11px;margin-left:6px;font-weight:700}
+.sumstrip{display:flex;gap:18px;flex-wrap:wrap;background:var(--g);border-radius:6px;padding:10px 14px;margin:12px 0;font-size:13px}
+#bmstale{margin:0 0 10px}
+textarea{width:100%;padding:8px 10px;border:1px solid var(--b);border-radius:4px;font:inherit;resize:vertical}
+</style>
+</head>
+<body>
+<header><h1>PwC India Multi-RAG Benchmark</h1><small>Standard RAG &middot; HyDE RAG &middot; Graph RAG &mdash; synthetic sample data</small></header>
+<nav id="nav">
+  <button data-t="t1" class="on">1 &middot; Ingestion &amp; Chat</button>
+  <button data-t="t2">2 &middot; Knowledge Graph</button>
+  <button data-t="t3">3 &middot; LangGraph Workflow</button>
+  <button data-t="t4">4 &middot; Hyperparameters &amp; KPIs</button>
+  <button data-t="t5">5 &middot; Comparative Benchmark</button>
+</nav>
+<main>
+
+<section id="t1" class="tab on">
+  <div class="ctl">
+    <label>Practice area
+      <select id="area">
+        <option value="tax">Tax &amp; Regulatory Services</option>
+        <option value="grc">Risk Advisory &amp; Governance (GRC)</option>
+        <option value="deals">Deal Advisory &amp; Corporate Finance</option>
+      </select></label>
+    <label>RAG engine
+      <select id="engine">
+        <option value="standard">Standard RAG</option>
+        <option value="hyde">HyDE RAG</option>
+        <option value="graph" selected>Graph RAG</option>
+      </select></label>
+    <label class="chk"><input type="checkbox" id="restrict"> Only search this practice area</label>
+  </div>
+  <div id="chat"></div>
+  <div class="row" style="margin-bottom:8px"><input type="text" id="q" placeholder="Ask a regulatory, risk or deal question&hellip;"><button class="btn" id="send">Ask</button></div>
+  <div class="drop" id="drop">&#8679; Add a document (PDF / DOCX / JSON / CSV): drag it here or click <input type="file" id="file" hidden></div>
+  <div id="upmsg" class="note"></div>
+</section>
+
+<section id="t2" class="tab">
+  <div class="steps"><span><b>1</b>Click a dot or a line to see what it is</span><span><b>2</b>Press <i>Exclude from answers</i> if Graph RAG should ignore it</span><span><b>3</b>Ask your question in Tab 1 and compare</span></div>
+  <div id="gstatus" class="ok">All entities and relations are used when Graph RAG answers.</div>
+  <div class="gwrap"><div id="graph" style="flex:1"></div>
+  <div class="gside card">
+    <input type="text" id="gsearch" placeholder="Search an entity, e.g. Section 194Z">
+    <h4>Selected entity</h4><div id="gdetail" class="note">Click a dot or a line on the sphere to see its details here.</div>
+    <h4>Excluded from answers</h4><div id="gexcl" class="note">Nothing excluded.</div>
+    <h4>Entity types <span class="note">(click to hide)</span></h4><div id="legend"></div>
+    <h4>Show top <b id="gnval">120</b> entities by connections</h4><input type="range" id="gn" min="20" max="420" step="10" value="120" style="width:100%">
+    <h4>Most connected</h4><div id="gtop"></div>
+    <hr><div id="gcount" class="note"></div>
+    <div class="gtoolbar" style="margin-top:8px"><button class="btn alt" id="gall">Include everything again</button><label class="note"><input type="checkbox" id="grot" checked> auto-rotate</label></div>
+  </div></div>
+  <div id="gmsg" class="note"></div>
+</section>
+
+<section id="t3" class="tab">
+  <p class="note" style="margin-top:0">This is the real Graph RAG pipeline (LangGraph). <b>Click a stage or an arrow to switch it off</b>, then ask a question in Tab 1 to see how the answer changes. Arrows into <i>RRF Fusion</i> switch off that retrieval source; the orange arrow controls the retry loop.</p>
+  <div class="card wfcard"><svg id="wf"></svg></div>
+  <div class="wlegend"><span><i style="background:#D04A02"></i>Retrieval</span><span><i style="background:#1b1b1b"></i>Graph</span><span><i style="background:#2f5d8a"></i>Fusion / ranking</span><span><i style="background:#7a5cc7"></i>Control</span><span><i style="background:#2e7d32"></i>LLM</span><span><i style="background:#8a8fa3"></i>Preparation</span></div>
+  <div id="wmsg" class="note" style="margin-top:8px"></div>
+</section>
+
+<section id="t4" class="tab">
+  <h2>Hyperparameters</h2>
+  <p class="note" style="margin-top:0">Change a value and press <b>Save</b>. <b>Retrieval</b> settings apply to your very next question. <b>Indexing</b> settings change how documents are split, so they need a re-index.</p>
+  <div class="hpgrid">
+    <div class="card"><h3>Retrieval &mdash; applies immediately</h3><div id="hp_q"></div></div>
+    <div class="card"><h3>Indexing &mdash; needs re-index</h3><div id="hp_i"></div><div id="hpindex"></div></div>
+  </div>
+  <div class="row"><button class="btn" id="hpsave">Save settings</button><button class="btn alt" id="hpreset">Reset to spec values</button><button class="btn alt" id="hpreindex">Apply &amp; re-index</button><span id="hpmsg" class="note"></span></div>
+  <div id="rx" style="display:none"><div class="prog"><div id="rxbar" style="width:0%"></div></div><div id="rxtxt" class="note"></div></div>
+
+  <h2>Last question &mdash; live telemetry</h2>
+  <div id="lq"></div>
+  <h2>Ground truth for recall</h2>
+  <div class="card" id="gtcard">
+    <p class="note" style="margin-top:0">Retrieval Context Recall = the share of the facts a correct answer must contain that appear in the retrieved chunks. The test questions have built-in ground truth. For any other question, <b>list the expected facts here</b> to measure recall. Tab 5's comparison uses the same facts.</p>
+    <label class="note">Question</label><div class="row" style="margin:4px 0 6px"><input type="text" id="gtq" placeholder="Paste or type the question these facts belong to"></div>
+    <div id="gtstatus" class="note" style="margin-bottom:6px"></div>
+    <label class="note">Expected facts: one per line, exactly as they should appear in the documents (e.g. <i>INR 68,67,000</i>)</label>
+    <textarea id="gtf" rows="4" placeholder="INR 50 lakh&#10;Specific Tax Indemnity"></textarea>
+    <div class="row" style="margin:8px 0 0"><button class="btn" id="gtsave">Save ground truth</button><button class="btn alt" id="gtclear">Remove</button><span id="gtmsg" class="note"></span></div>
+    <div id="gtlist" style="margin-top:8px"></div>
+  </div>
+  <h2>Recent questions</h2>
+  <table class="t" id="hist"></table>
+</section>
+
+<section id="t5" class="tab">
+  <div class="seg"><button id="m1" class="on">A &middot; Benchmark on test questions</button><button id="m2">B &middot; Compare all 3 RAGs on one question</button></div>
+
+  <div id="bmA">
+    <div class="row"><button class="btn" id="runbm">Run benchmark</button><button class="btn alt" id="csv" disabled>Download CSV</button><span id="bmst" class="note"></span></div>
+    <div id="bmstale"></div>
+    <div id="bmout"></div>
+    <h2>Spec expectations (from the architecture document)</h2>
+    <table class="t">
+      <tr><th>Metric</th><th>Standard Vector RAG</th><th>Multi-Hypothesis HyDE RAG</th><th>Graph RAG (LangGraph)</th></tr>
+      <tr><td><b>Simple keyword queries</b></td><td>High precision / low latency</td><td>Moderate</td><td>Moderate</td></tr>
+      <tr><td><b>Multi-hop relational queries</b></td><td>Poor</td><td>Moderate</td><td>Superior</td></tr>
+      <tr><td><b>Domain vocabulary mismatch</b></td><td>Poor</td><td>Superior</td><td>High</td></tr>
+      <tr><td><b>Average latency</b></td><td>~450 ms</td><td>~1,200 ms</td><td>~850 ms</td></tr>
+      <tr><td><b>Hallucination risk</b></td><td>Moderate</td><td>Moderate</td><td>Lowest</td></tr>
+      <tr><td><b>Best enterprise use case</b></td><td>Single document lookup (SOPs)</td><td>Vague regulatory inquiries</td><td>Complex Tax/M&amp;A due diligence</td></tr>
+    </table>
+  </div>
+
+  <div id="bmB" style="display:none">
+    <div class="card">
+      <label class="note">Question (prefilled with your latest question from Tab 1)</label>
+      <div class="row" style="margin:4px 0 8px"><input type="text" id="cq" placeholder="Type a question to run through all three RAG engines&hellip;"></div>
+      <div class="row"><label class="note">Practice area <select id="carea"><option value="tax">Tax &amp; Regulatory Services</option><option value="grc">Risk Advisory &amp; Governance (GRC)</option><option value="deals">Deal Advisory &amp; Corporate Finance</option></select></label>
+        <label class="note"><input type="checkbox" id="crestrict"> Only search this practice area</label></div>
+      <div id="cgt" style="margin-top:6px"></div>
+      <div class="row" style="margin:10px 0 0"><button class="btn" id="runcmp">Compare all three</button><span id="cmpst" class="note"></span></div>
+    </div>
+    <div id="cmpout"></div>
+  </div>
+</section>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const md = t => (window.marked ? marked.parse(String(t ?? '')) : '<pre>' + esc(t) + '</pre>');
+const ENG = {standard:'Standard RAG', hyde:'HyDE RAG', graph:'Graph RAG'};
+const state = {disabledNodes:new Set(), disabledEdges:new Set(), graphNodes:[], deselected:new Set(), deselEdges:new Set(), graph:null, loaded:{}, bm:null};
+
+async function api(url, opts) {
+  const r = await fetch(url, opts);
+  const txt = await r.text();
+  let data = null;
+  try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = {raw: txt}; }
+  if (!r.ok) throw new Error((data && (data.detail || data.message || data.error)) ? JSON.stringify(data.detail || data.message || data.error) : ('HTTP ' + r.status));
+  return data;
+}
+
+/* ---------- tabs ---------- */
+$('#nav').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.id === b.dataset.t));
+  const t = b.dataset.t;
+  if (t === 't2') loadGraph(); if (t === 't3') loadWorkflow(); if (t === 't4') loadDash(); if (t === 't5') { prefillCompare(); loadBmLast(); }
+});
+
+/* ---------- tab 1: chat ---------- */
+const SAMPLES = [   // exact test questions: their ground truth is built in, so recall is measured automatically
+  {t: 'Tax · lookup', area: 'tax', q: 'What is the TDS rate under Section 194Z and the original payment threshold?'},
+  {t: 'Tax · GST', area: 'tax', q: 'What did the 57th GST Council decide about the e-invoicing turnover threshold?'},
+  {t: 'Deals · multi-hop', area: 'deals', q: 'Does the tax demand raised against Zenith Components trigger the MAC clause in the Project Falcon SPA, and is it recoverable under the indemnity?'},
+  {t: 'Risk & GRC · multi-hop', area: 'grc', q: 'How many high-risk KYC accounts are overdue at Northbridge and what is the maximum PMLA penalty exposure?'}
+];
+function showEmpty() {
+  $('#chat').innerHTML = `<div class="empty" id="empty"><h3>Ask a question about the sample documents</h3>
+    <div>Choose a practice area and RAG engine above, or start with an example (these have built-in ground truth, so recall is measured):</div>
+    <div class="cards2">${SAMPLES.map((s, i) => `<div class="sq" data-i="${i}"><b>${esc(s.t)}</b>${esc(s.q)}</div>`).join('')}</div></div>`;
+  $('#empty').onclick = e => { const c = e.target.closest('.sq'); if (!c) return; const s = SAMPLES[c.dataset.i]; $('#area').value = s.area; $('#q').value = s.q; send(); };
+}
+showEmpty();
+
+function addMsg(html, cls) {
+  const em = $('#empty'); if (em) em.remove();
+  const d = document.createElement('div'); d.className = 'msg ' + (cls || ''); d.innerHTML = html;
+  $('#chat').appendChild(d); $('#chat').scrollTop = 1e9; return d;
+}
+function splitFooter(t) {
+  const m = String(t || '').match(/\n*-{3,}\s*\n\*?\s*Estimated Output Tokens:\s*~?\s*([\d,]+)\s*tokens\*?\s*$/i);
+  return m ? {body: t.slice(0, m.index).trim(), est: m[1]} : {body: String(t || '').trim(), est: null};
+}
+const linkCites = html => html.replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g, (m, g) => g.split(/\s*,\s*/).map(n => `<a class="cite" data-n="${n}">${n}</a>`).join(''));
+const prettyFile = f => (f || '').split('/').pop().replace(/\.[a-z]+$/i, '').replace(/_/g, ' ');
+
+function renderAnswer(r) {
+  const {body, est} = splitFooter(r.answer), t = r.timings_ms || {}, u = r.usage || {}, src = r.sources || [];
+  const srcList = src.map((s, i) => `<li data-n="${i + 1}"><b>[${i + 1}]</b> ${esc(s.doc_id)} &middot; ${esc(prettyFile(s.source_file))}${s.location ? ' &middot; <small>' + esc(s.location) + '</small>' : ''}
+      <div class="snip">${esc(s.snippet)}</div></li>`).join('');
+  const pills = [['Retrieval', t.retrieval], ['Graph traversal', t.graph], ['HyDE generation', t.hyde_generation], ['LLM answer', t.llm], ['Total', t.total]]
+    .filter(x => x[1] != null && x[1] !== 0).map(x => `<span>${x[0]}: <b>${Math.round(x[1])} ms</b></span>`).join('')
+    + (r.loops ? `<span>Retry loops: <b>${r.loops}</b></span>` : '');
+  return `<div class="ans">
+    <div class="ahead"><span class="badge ${esc(r.engine)}">${ENG[r.engine] || esc(r.engine)}</span>
+      <span class="pill">&#9201; ${t.total != null ? (t.total / 1000).toFixed(1) + ' s' : '-'}</span><span class="pill">${src.length} sources</span></div>
+    <div class="md">${linkCites(md(body))}</div>
+    <div class="foot">Estimated output tokens: ~${esc(est ?? 'n/a')}${u.output_tokens != null ? ' &middot; actual: ' + Number(u.output_tokens).toLocaleString() : ''}</div>
+    ${src.length ? `<details class="src"><summary>Sources used (${src.length}) &mdash; numbers match the [n] citations</summary><ol>${srcList}</ol></details>` : ''}
+    <details class="perf"><summary>Performance details</summary><div class="perfrow">${pills}</div></details></div>`;
+}
+
+async function send() {
+  const question = $('#q').value.trim(); if (!question) return;
+  $('#q').value = ''; $('#send').disabled = true; state.lastQ = question; state.lastArea = $('#area').value;
+  addMsg(esc(question), 'u');
+  const wait = addMsg('<span class="spin"></span>Searching the documents with ' + ENG[$('#engine').value] + '&hellip;');
+  const body = {question, engine: $('#engine').value, practice_area: $('#area').value, restrict_to_area: $('#restrict').checked,
+    disabled_nodes: [...state.disabledNodes], selected_entities: (state.deselected.size || state.deselEdges.size) ? selectedIds() : null,
+    deselected_edges: [...state.deselEdges], disabled_edges: [...state.disabledEdges]};
+  try {
+    const r = await api('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+    wait.remove();
+    const el = addMsg(renderAnswer(r), 'a');
+    el.querySelectorAll('a.cite').forEach(a => a.onclick = () => {
+      const d = el.querySelector('details.src'); if (!d) return; d.open = true;
+      const li = d.querySelector(`li[data-n="${a.dataset.n}"]`); if (!li) return;
+      d.querySelectorAll('li').forEach(x => x.classList.remove('hl')); li.classList.add('hl', 'open'); li.scrollIntoView({block: 'nearest'});
+    });
+    el.querySelectorAll('details.src li').forEach(li => li.onclick = () => li.classList.toggle('open'));
+    $('#chat').scrollTop = Math.max(0, el.offsetTop - 12);   // start reading at the top of the answer
+  } catch (e) { wait.remove(); addMsg('Error: ' + esc(e.message), 'err'); }
+  $('#send').disabled = false;
+}
+$('#send').onclick = send;
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+
+const drop = $('#drop');
+drop.onclick = () => $('#file').click();
+$('#file').onchange = e => e.target.files[0] && upload(e.target.files[0]);
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+drop.ondragleave = () => drop.classList.remove('over');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) upload(e.dataTransfer.files[0]); };
+async function upload(f) {
+  $('#upmsg').innerHTML = '<span class="spin"></span>Uploading ' + esc(f.name) + '&hellip;';
+  const fd = new FormData(); fd.append('file', f); fd.append('practice_area', $('#area').value);
+  try { const r = await api('/api/upload', {method:'POST', body: fd}); $('#upmsg').innerHTML = '<b>Upload:</b> ' + esc(JSON.stringify(r)); state.loaded = {}; }
+  catch (e) { $('#upmsg').innerHTML = '<span style="color:#c62828">Upload failed: ' + esc(e.message) + '</span>'; }
+}
+
+/* ---------- tab 2: knowledge graph (2D-canvas sphere, no WebGL) ---------- */
+const TYPE_COL = ['#D04A02','#4fa3ff','#7ddc7a','#ffd24d','#c58bff','#ff7a9c','#4de1d0','#bbbbbb','#ff9f43','#a3cb38'];
+const typeColor = {};
+function colFor(t) { if (!(t in typeColor)) typeColor[t] = TYPE_COL[Object.keys(typeColor).length % TYPE_COL.length]; return typeColor[t]; }
+const eid = l => (l.source.id ?? l.source) + '|' + l.relation + '|' + (l.target.id ?? l.target);
+function selectedIds() { return state.graphNodes.map(n => n.id).filter(id => !state.deselected.has(id)); }
+const G = {selLink: null, max: 120, hidden: new Set(), q: '', focus: null, hl: new Set(), pins: new Set(), edges: [], adj: {}, shown: [], links: [], hubs: new Set()};
+const V = {cv: null, ctx: null, w: 0, h: 0, ry: 0.5, rx: -0.3, zoom: 1, auto: true, down: null, drag: false, hover: null, hoverLink: null, anim: null, mx: 0, my: 0, running: false};
+
+function countUpdate() {
+  const nTot = state.graphNodes.length, nx = state.deselected.size, ex = state.deselEdges.size;
+  $('#gcount').innerHTML = `Showing <b>${G.shown.length}</b> of ${nTot} entities on the sphere`;
+  const st = $('#gstatus');
+  if (!nx && !ex) { st.className = 'ok'; st.innerHTML = 'All entities and relations are used when Graph RAG answers.'; }
+  else { st.className = 'warn'; st.innerHTML = `<b>${nx} ${nx === 1 ? 'entity' : 'entities'}</b> and <b>${ex} ${ex === 1 ? 'relation' : 'relations'}</b> are excluded. Graph RAG will ignore ${nx + ex === 1 ? 'it' : 'them'} when you ask a question in Tab 1.`; }
+  const chips = [...state.deselected].map(id => `<span class="xchip">${esc(id.length > 28 ? id.slice(0, 27) + '…' : id)}<button title="Include again" data-act="node" data-id="${esc(id)}">&#8634; include</button></span>`)
+    .concat([...state.deselEdges].map(k => { const [a, r, b] = k.split('|'); return `<span class="xchip">${esc(a.slice(0, 14))} &ndash;${esc(r.slice(0, 16))}&rarr; ${esc(b.slice(0, 14))}<button title="Include again" data-act="edge" data-k="${esc(k)}">&#8634; include</button></span>`; }));
+  $('#gexcl').innerHTML = chips.length ? chips.join('') : 'Nothing excluded.';
+}
+function refreshGraph() { countUpdate(); }
+
+function applyGraph() {
+  let ns = state.graphNodes.filter(n => !G.hidden.has(n.type)).sort((a, b) => (b.degree || 0) - (a.degree || 0)).slice(0, G.max);
+  const q = G.q.trim().toLowerCase();
+  const extra = state.graphNodes.filter(n => G.pins.has(n.id) || (q && n.label.toLowerCase().includes(q))).slice(0, 40);
+  ns = [...new Set([...ns, ...extra])].sort((a, b) => a.type.localeCompare(b.type) || (b.degree || 0) - (a.degree || 0));
+  const N = ns.length;   // Fibonacci sphere; same-type entities form bands
+  ns.forEach((n, i) => { const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), th = Math.PI * (3 - Math.sqrt(5)) * i;
+    n.fx = r * Math.cos(th); n.fy = y; n.fz = r * Math.sin(th); });
+  const byId = new Map(ns.map(n => [n.id, n]));
+  G.shown = ns;
+  G.hubs = new Set([...ns].sort((a, b) => (b.degree || 0) - (a.degree || 0)).slice(0, 10).map(n => n.id));
+  G.links = G.edges.filter(e => byId.has(e.source) && byId.has(e.target)).map(e => ({source: e.source, target: e.target, relation: e.relation, s: byId.get(e.source), t: byId.get(e.target)}));
+  countUpdate();
+}
+
+function project(n) {
+  const cy = Math.cos(V.ry), sy = Math.sin(V.ry), cx = Math.cos(V.rx), sx = Math.sin(V.rx);
+  const x1 = n.fx * cy + n.fz * sy, z1 = -n.fx * sy + n.fz * cy, y2 = n.fy * cx - z1 * sx, z2 = n.fy * sx + z1 * cx;
+  const sc = Math.min(V.w, V.h) * 0.42 * V.zoom, p = 3 / (3 - z2 * 0.9);
+  n.sx = V.w / 2 + x1 * sc * p; n.sy = V.h / 2 + y2 * sc * p; n.sz = z2; n.sp = p;
+  n.sr = (2.6 + Math.sqrt(n.degree || 1) * 1.15) * p * Math.sqrt(V.zoom);
+}
+const isFocusLink = l => G.focus && (l.source === G.focus || l.target === G.focus);
+function draw() {
+  const c = V.ctx; if (!c) return;
+  c.clearRect(0, 0, V.w, V.h); c.fillStyle = '#0d0d12'; c.fillRect(0, 0, V.w, V.h);
+  G.shown.forEach(project);
+  const R = Math.min(V.w, V.h) * 0.42 * V.zoom;   // faint globe outline
+  const g = c.createRadialGradient(V.w / 2 - R * .3, V.h / 2 - R * .3, R * .1, V.w / 2, V.h / 2, R * 1.05);
+  g.addColorStop(0, 'rgba(60,70,110,.28)'); g.addColorStop(1, 'rgba(20,22,34,.05)');
+  c.beginPath(); c.arc(V.w / 2, V.h / 2, R * 1.02, 0, 7); c.fillStyle = g; c.fill(); c.strokeStyle = 'rgba(120,130,170,.22)'; c.lineWidth = 1; c.stroke();
+  // links (back to front not needed: translucent)
+  G.links.forEach(l => {
+    const off = state.deselEdges.has(eid(l)), sel = G.selLink === eid(l), fl = isFocusLink(l) || sel, dim = G.focus && !fl;
+    const depth = (l.s.sz + l.t.sz) / 2, a = (0.18 + 0.32 * (depth + 1) / 2) * (dim ? .35 : 1);
+    c.beginPath(); c.moveTo(l.s.sx, l.s.sy);
+    const mx = (l.s.sx + l.t.sx) / 2, my = (l.s.sy + l.t.sy) / 2, k = 0.18;   // bow towards the centre so links hug the globe
+    c.quadraticCurveTo(mx + (V.w / 2 - mx) * k, my + (V.h / 2 - my) * k, l.t.sx, l.t.sy);
+    c.strokeStyle = off ? `rgba(200,60,50,.45)` : sel ? '#ffd24d' : fl ? 'rgba(255,138,61,.95)' : `rgba(130,150,185,${a})`;
+    c.lineWidth = sel ? 3.4 : (fl ? 2.2 : (l === V.hoverLink ? 2.4 : 0.9)); c.setLineDash(off ? [3, 4] : []); c.stroke();
+  });
+  c.setLineDash([]);
+  // nodes, far to near
+  [...G.shown].sort((a, b) => a.sz - b.sz).forEach(n => {
+    const off = state.deselected.has(n.id), dim = G.focus && !G.hl.has(n.id), front = n.sz > -0.15;
+    const col = off ? '#4a4a4a' : n.id === G.focus ? '#ffffff' : dim ? '#34343f' : colFor(n.type);
+    c.globalAlpha = front ? 1 : 0.5; c.beginPath(); c.arc(n.sx, n.sy, n.sr, 0, 7); c.fillStyle = col; c.fill();
+    if (off) { c.strokeStyle = '#c62828'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(n.sx - n.sr * .7, n.sy - n.sr * .7); c.lineTo(n.sx + n.sr * .7, n.sy + n.sr * .7); c.stroke(); }
+    if (n === V.hover || n.id === G.focus) { c.strokeStyle = '#ffd24d'; c.lineWidth = 2; c.beginPath(); c.arc(n.sx, n.sy, n.sr + 3, 0, 7); c.stroke(); }
+    c.globalAlpha = 1;
+  });
+  // labels: focus + neighbours, else the biggest hubs on the near side
+  c.font = '12px Segoe UI, Roboto, sans-serif'; c.textBaseline = 'middle';
+  G.shown.forEach(n => {
+    const show = G.focus ? G.hl.has(n.id) : (G.hubs.has(n.id) && n.sz > 0.05);
+    if (!show && n !== V.hover) return;
+    const t = n.label.length > 30 ? n.label.slice(0, 29) + '…' : n.label, w = c.measureText(t).width;
+    c.fillStyle = 'rgba(13,13,18,.78)'; c.fillRect(n.sx + n.sr + 3, n.sy - 8, w + 8, 16);
+    c.fillStyle = n.id === G.focus ? '#ffd24d' : '#e8e8ee'; c.fillText(t, n.sx + n.sr + 7, n.sy);
+  });
+  // tooltip for hovered link
+  if (V.hoverLink && !V.hover) {
+    const t = V.hoverLink.relation + (state.deselEdges.has(eid(V.hoverLink)) ? '  (excluded)' : ''), w = c.measureText(t).width;
+    c.fillStyle = 'rgba(0,0,0,.8)'; c.fillRect(V.mx + 10, V.my - 8, w + 10, 18); c.fillStyle = '#ff8a3d'; c.fillText(t, V.mx + 15, V.my + 1);
+  }
+}
+function frame() {
+  if (!$('#t2').classList.contains('on')) { V.running = false; return; }
+  if (V.anim) {
+    const a = V.anim; a.t = Math.min(1, a.t + 0.045); const e = 1 - Math.pow(1 - a.t, 3);
+    V.ry = a.ry0 + (a.ry1 - a.ry0) * e; V.rx = a.rx0 + (a.rx1 - a.rx0) * e; if (a.t >= 1) V.anim = null;
+  } else if (V.auto && !V.drag && !V.hover) V.ry += 0.003;
+  draw(); requestAnimationFrame(frame);
+}
+function startLoop() { if (!V.running) { V.running = true; requestAnimationFrame(frame); } }
+
+function pick(mx, my) {
+  let best = null, bd = 1e9;
+  G.shown.forEach(n => { const d = Math.hypot(n.sx - mx, n.sy - my); if (d <= n.sr + 4 && (n.sz > bd * 0 - 2) && d - n.sz * 3 < bd) { bd = d - n.sz * 3; best = n; } });
+  if (best) return {node: best};
+  let bl = null, ld = 7;   // links: distance to the drawn (curved) segment, sampled
+  G.links.forEach(l => {
+    const mx2 = (l.s.sx + l.t.sx) / 2, my2 = (l.s.sy + l.t.sy) / 2, cx = mx2 + (V.w / 2 - mx2) * 0.18, cy = my2 + (V.h / 2 - my2) * 0.18;
+    for (let t = 0.1; t < 1; t += 0.2) {
+      const u = 1 - t, x = u * u * l.s.sx + 2 * u * t * cx + t * t * l.t.sx, y = u * u * l.s.sy + 2 * u * t * cy + t * t * l.t.sy, d = Math.hypot(x - mx, y - my);
+      if (d < ld) { ld = d; bl = l; }
+    }
+  });
+  return bl ? {link: bl} : {};
+}
+const exKey = (n, r) => r.out ? `${n.id}|${r.relation}|${r.other}` : `${r.other}|${r.relation}|${n.id}`;
+function toggleNode(id) { state.deselected.has(id) ? state.deselected.delete(id) : state.deselected.add(id); redetail(); }
+function toggleEdge(k) { state.deselEdges.has(k) ? state.deselEdges.delete(k) : state.deselEdges.add(k); redetail(); }
+function redetail() { countUpdate(); if (G.selLink) showLinkDetail(G.selLink); else { const n = G.focus && state.graphNodes.find(x => x.id === G.focus); if (n) showDetail(n); } }
+function showDetail(n) {
+  const seen = new Set(), off = state.deselected.has(n.id);
+  const rel = (G.adj[n.id] || []).filter(r => { const k = exKey(n, r); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 14).map(r => {
+    const k = exKey(n, r), x = state.deselEdges.has(k);
+    return `<div class="rel" style="${x ? 'opacity:.55;text-decoration:line-through' : ''}">${r.out ? '&rarr;' : '&larr;'} <i>${esc(r.relation)}</i> ${r.out ? '&rarr;' : '&larr;'} <b>${esc(r.other)}</b>
+      <button class="mini ${x ? 'back' : ''}" data-act="edge" data-k="${esc(k)}">${x ? '&#8634; include' : '&#10005; exclude'}</button></div>`; }).join('');
+  $('#gdetail').innerHTML = `<b>${esc(n.label)}</b><br><span class="note">${esc(n.type)} &middot; ${n.degree ?? 0} relations</span>
+    <button class="xbtn ${off ? 'inc' : 'exc'}" data-act="node" data-id="${esc(n.id)}">${off ? '&#8634; Include again' : '&#10005; Exclude from answers'}</button>
+    <div class="note">${off ? 'Graph RAG is currently ignoring this entity.' : 'Graph RAG can use this entity. Exclude it to see how the answer changes.'}</div>
+    <div class="note" style="margin-top:8px"><b>Its relations</b> (exclude single ones if needed):</div>${rel}`;
+}
+function showLinkDetail(k) {
+  const [a, r, b] = k.split('|'), off = state.deselEdges.has(k);
+  $('#gdetail').innerHTML = `<span class="note">Relation</span><br><b>${esc(a)}</b><br>&darr; <i>${esc(r)}</i><br><b>${esc(b)}</b>
+    <button class="xbtn ${off ? 'inc' : 'exc'}" data-act="edge" data-k="${esc(k)}">${off ? '&#8634; Include again' : '&#10005; Exclude from answers'}</button>
+    <div class="note">${off ? 'Graph RAG is currently ignoring this relation.' : 'Graph RAG can follow this relation.'}</div>`;
+}
+const gact = e => { const b = e.target.closest('button[data-act]'); if (!b) return; b.dataset.act === 'node' ? toggleNode(b.dataset.id) : toggleEdge(b.dataset.k); };
+$('#gdetail').onclick = gact; $('#gexcl').onclick = gact;
+function rotateTo(n) {
+  const ry1 = Math.atan2(-n.fx, n.fz), z1 = -n.fx * Math.sin(ry1) + n.fz * Math.cos(ry1), rx1 = Math.atan2(n.fy, z1);
+  let d = ry1 - V.ry; d = Math.atan2(Math.sin(d), Math.cos(d));   // shortest way round
+  V.anim = {t: 0, ry0: V.ry, ry1: V.ry + d, rx0: V.rx, rx1: Math.max(-1.3, Math.min(1.3, rx1))};
+}
+function focusNode(n, toggle) {
+  G.selLink = null; G.focus = n.id; G.hl = new Set([n.id, ...(G.adj[n.id] || []).map(r => r.other)]);
+  showDetail(n); countUpdate(); rotateTo(n); V.auto = false; $('#grot').checked = false;
+}
+function focusById(id) { G.pins.add(id); applyGraph(); const n = state.graphNodes.find(x => x.id === id); if (n) focusNode(n, false); }
+function resizeGraph() {
+  const el = $('#graph'); if (!V.cv || !el.clientWidth) return;
+  const dpr = window.devicePixelRatio || 1; V.w = el.clientWidth; V.h = el.clientHeight;
+  V.cv.width = V.w * dpr; V.cv.height = V.h * dpr; V.cv.style.width = V.w + 'px'; V.cv.style.height = V.h + 'px'; V.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', resizeGraph);
+
+function initCanvas() {
+  const el = $('#graph'); el.innerHTML = ''; el.style.position = 'relative';
+  V.cv = document.createElement('canvas'); V.cv.style.cssText = 'display:block;touch-action:none;cursor:grab;border-radius:6px'; el.appendChild(V.cv); V.ctx = V.cv.getContext('2d');
+  const hint = document.createElement('div'); hint.className = 'note'; hint.style.cssText = 'position:absolute;left:10px;bottom:8px;color:#8a8fa3;font-size:12px;pointer-events:none';
+  hint.textContent = 'Drag to rotate · scroll to zoom · click a dot or a line to select it'; el.appendChild(hint);
+  resizeGraph();
+  const pos = e => { const r = V.cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  V.cv.onpointerdown = e => { V.down = pos(e); V.drag = false; V.cv.setPointerCapture(e.pointerId); V.cv.style.cursor = 'grabbing'; };
+  V.cv.onpointermove = e => {
+    const [x, y] = pos(e); V.mx = x; V.my = y;
+    if (V.down) {
+      const dx = x - V.down[0], dy = y - V.down[1];
+      if (V.drag || Math.hypot(dx, dy) > 4) { V.drag = true; V.anim = null; V.ry += dx * 0.008; V.rx = Math.max(-1.4, Math.min(1.4, V.rx + dy * 0.008)); V.down = [x, y]; }
+      return;
+    }
+    const h = pick(x, y); V.hover = h.node || null; V.hoverLink = h.link || null; V.cv.style.cursor = (h.node || h.link) ? 'pointer' : 'grab';
+  };
+  V.cv.onpointerup = e => {
+    V.cv.style.cursor = 'grab';
+    if (!V.drag && V.down) {
+      const [x, y] = pos(e), h = pick(x, y);
+      if (h.node) focusNode(h.node, false);
+      else if (h.link) { G.focus = null; G.hl = new Set(); G.selLink = eid(h.link); showLinkDetail(G.selLink); V.auto = false; $('#grot').checked = false; }
+      else { G.focus = null; G.selLink = null; G.hl = new Set(); $('#gdetail').textContent = 'Click a dot or a line on the sphere to see its details here.'; }
+    }
+    V.down = null; V.drag = false;
+  };
+  V.cv.onpointerleave = () => { V.hover = null; V.hoverLink = null; };
+  V.cv.onwheel = e => { e.preventDefault(); V.zoom = Math.max(0.5, Math.min(3, V.zoom * (e.deltaY < 0 ? 1.1 : 0.9))); };
+}
+
+async function loadGraph() {
+  if (state.loaded.graph) { resizeGraph(); startLoop(); return; }
+  try {
+    const g = await api('/api/graph');
+    if (!g || !g.nodes || !g.nodes.length) { $('#gmsg').textContent = 'The knowledge graph is empty. Ingest and index documents first.'; return; }
+    state.graphNodes = g.nodes; G.edges = g.edges;
+    g.edges.forEach(e => { (G.adj[e.source] ||= []).push({other: e.target, relation: e.relation, out: true}); (G.adj[e.target] ||= []).push({other: e.source, relation: e.relation, out: false}); });
+    const types = {}; g.nodes.forEach(n => types[n.type] = (types[n.type] || 0) + 1);
+    $('#legend').innerHTML = Object.entries(types).sort((a, b) => b[1] - a[1]).map(([t, c]) => `<div class="leg" data-t="${esc(t)}"><span class="dot" style="background:${colFor(t)}"></span>${esc(t)}<small>${c}</small></div>`).join('');
+    $('#legend').onclick = e => { const l = e.target.closest('.leg'); if (!l) return; const t = l.dataset.t; G.hidden.has(t) ? G.hidden.delete(t) : G.hidden.add(t); l.classList.toggle('off'); applyGraph(); };
+    $('#gtop').innerHTML = [...g.nodes].sort((a, b) => (b.degree || 0) - (a.degree || 0)).slice(0, 12).map(n => `<div class="ent" data-id="${esc(n.id)}"><span>${esc(n.label)}</span><small>${n.degree}</small></div>`).join('');
+    $('#gtop').onclick = e => { const r = e.target.closest('.ent'); if (r) focusById(r.dataset.id); };
+    state.loaded.graph = true; state.graph = V; $('#gmsg').textContent = '';
+    initCanvas(); applyGraph(); startLoop();
+  } catch (e) { $('#gmsg').textContent = 'Could not load graph: ' + e.message; }
+}
+$('#gall').onclick = () => { state.deselected.clear(); state.deselEdges.clear(); redetail(); };
+$('#grot').onchange = e => { V.auto = e.target.checked; };
+$('#gn').oninput = e => { G.max = +e.target.value; $('#gnval').textContent = G.max; applyGraph(); };
+$('#gsearch').oninput = e => { G.q = e.target.value; applyGraph(); };
+$('#gsearch').onkeydown = e => { if (e.key === 'Enter') { const q = G.q.trim().toLowerCase(); const n = q && state.graphNodes.find(x => x.label.toLowerCase().includes(q)); if (n) focusById(n.id); } };
+
+/* ---------- tab 3: workflow ---------- */
+const KIND_COL = {prep: '#8a8fa3', retrieval: '#D04A02', graph: '#1b1b1b', fusion: '#2f5d8a', control: '#7a5cc7', llm: '#2e7d32'};
+async function loadWorkflow() {
+  if (state.loaded.wf) return;
+  try { const w = await api('/api/workflow'); state.loaded.wf = true; drawWf(w); }
+  catch (e) { $('#wmsg').textContent = 'Could not load workflow: ' + e.message; }
+}
+const wrapText = (t, n) => { const out = []; let cur = ''; String(t || '').split(' ').forEach(w => { if ((cur + ' ' + w).trim().length > n) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }); if (cur) out.push(cur); return out.slice(0, 2); };
+function drawWf(w) {
+  const W = 170, H = 72, GX = 44, GY = 26, PAD = 24, TOP = 78;
+  const layer = {}; w.nodes.forEach(n => layer[n.id] = 0);
+  for (let i = 0; i < w.nodes.length; i++) w.edges.forEach(e => { if (!e.loop) layer[e.target] = Math.max(layer[e.target], layer[e.source] + 1); });
+  const cols = {}; w.nodes.forEach(n => (cols[layer[n.id]] ||= []).push(n));
+  const L = Math.max(...Object.keys(cols).map(Number)) + 1, maxRows = Math.max(...Object.values(cols).map(c => c.length));
+  const colH = maxRows * H + (maxRows - 1) * GY, width = PAD * 2 + L * W + (L - 1) * GX, height = TOP + colH + PAD;
+  const pos = {}, order = [];
+  Object.keys(cols).map(Number).sort((a, b) => a - b).forEach(l => { const c = cols[l], h = c.length * H + (c.length - 1) * GY;
+    c.forEach((n, i) => { pos[n.id] = {x: PAD + l * (W + GX), y: TOP + (colH - h) / 2 + i * (H + GY)}; order.push(n.id); }); });
+  const svg = $('#wf'); svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  const dead = id => state.disabledNodes.has(id);
+  let out = '<defs>' + [['N', '#8a8fa3'], ['L', '#D04A02'], ['O', '#c9c9c9']].map(([k, c]) => `<marker id="ar${k}" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="${c}"/></marker>`).join('') + '</defs>';
+  w.edges.forEach(e => {
+    const a = pos[e.source], b = pos[e.target], key = e.source + '>' + e.target;
+    const off = state.disabledEdges.has(key) || dead(e.source) || dead(e.target); let d, lx = 0, ly = 0;
+    if (e.loop) {
+      const sx = a.x + W / 2, sy = a.y, tx = b.x + W / 2, ty = b.y, top = TOP - 52;
+      d = `M${sx},${sy} C${sx},${top} ${tx},${top} ${tx},${ty - 2}`; lx = (sx + tx) / 2; ly = top + 8;
+    } else {
+      const x1 = a.x + W, y1 = a.y + H / 2, x2 = b.x - 3, y2 = b.y + H / 2, span = layer[e.target] - layer[e.source], dx = Math.max(28, (x2 - x1) / 2);
+      d = span > 1 ? `M${x1},${y1} C${x1 + 50},${y1 + 78} ${x2 - 50},${y2 + 78} ${x2},${y2}` : `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`;
+    }
+    out += `<path class="we ${e.loop ? 'loop' : ''} ${off ? 'off' : ''}" d="${d}" marker-end="url(#ar${off ? 'O' : (e.loop ? 'L' : 'N')})"/><path class="hit" d="${d}" data-k="${key}"/>`;
+    if (e.loop) out += `<text class="loopl" x="${lx}" y="${ly}" text-anchor="middle">&#8635; ${esc(e.label || 'retry loop')}</text>`;
+  });
+  w.nodes.forEach(n => {
+    const p = pos[n.id], off = dead(n.id), col = KIND_COL[n.kind] || '#888', num = order.indexOf(n.id) + 1, lines = wrapText(n.desc, 27);
+    out += `<g class="wn ${off ? 'off' : ''}" data-id="${esc(n.id)}"><rect class="card" x="${p.x}" y="${p.y}" width="${W}" height="${H}" rx="10"/>
+      <rect x="${p.x}" y="${p.y}" width="7" height="${H}" rx="3" fill="${off ? '#bbb' : col}"/>
+      <circle cx="${p.x + 27}" cy="${p.y + 24}" r="10" fill="${off ? '#bbb' : col}"/><text class="stp" x="${p.x + 27}" y="${p.y + 28}" text-anchor="middle">${num}</text>
+      <text class="t1" x="${p.x + 44}" y="${p.y + 28}">${esc(n.label)}</text>
+      ${lines.map((t, i) => `<text class="t2" x="${p.x + 18}" y="${p.y + 50 + i * 13}">${esc(t)}</text>`).join('')}
+      ${off ? `<text class="offtag" x="${p.x + W - 10}" y="${p.y + 16}" text-anchor="end">OFF</text>` : ''}</g>`;
+  });
+  svg.innerHTML = out;
+  svg.onclick = e => {
+    const g = e.target.closest('.wn'), h = e.target.closest('[data-k]');
+    if (g) { const id = g.dataset.id; if (id === 'synthesize') return; state.disabledNodes.has(id) ? state.disabledNodes.delete(id) : state.disabledNodes.add(id); }
+    else if (h) { const k = h.dataset.k; state.disabledEdges.has(k) ? state.disabledEdges.delete(k) : state.disabledEdges.add(k); }
+    else return;
+    drawWf(w);
+  };
+  const offN = [...state.disabledNodes], offE = [...state.disabledEdges];
+  $('#wmsg').innerHTML = (offN.length || offE.length)
+    ? 'Switched off: ' + [...offN.map(x => '<b>' + esc(x) + '</b>'), ...offE.map(x => '<b>' + esc(x.replace('>', ' → ')) + '</b>')].join(', ') + '. <a href="#" id="wreset">Reset all</a>'
+    : 'All stages and arrows are active. (Synthesis always runs.)';
+  const r = $('#wreset'); if (r) r.onclick = ev => { ev.preventDefault(); state.disabledNodes.clear(); state.disabledEdges.clear(); drawWf(w); };
+}
+
+/* ---------- tab 4: hyperparameters + last-query telemetry ---------- */
+const pct = v => v == null ? 'N/A' : (Number(v) <= 1 ? (Number(v) * 100).toFixed(1) + '%' : Number(v).toFixed(1));
+const num = v => v == null ? 'N/A' : Number(v).toFixed(2);
+const ms = v => v == null ? 'N/A' : Math.round(v) + ' ms';
+const HP = [
+  {k: 'top_k_standard', g: 'q', t: 'Top-K · Standard RAG', h: 'Chunks sent to the LLM'},
+  {k: 'top_k_hyde', g: 'q', t: 'Top-K · HyDE RAG', h: 'Chunks kept after merging the hypothetical-passage searches'},
+  {k: 'top_k_graph', g: 'q', t: 'Top-K · Graph RAG', h: 'Chunks kept after rerank (plus up to 5 neighbouring clauses)'},
+  {k: 'hyde_passages', g: 'q', t: 'HyDE passages (N)', h: 'Hypothetical documents written per question'},
+  {k: 'hop_radius', g: 'q', t: 'Graph hop radius (k)', h: 'Relation steps followed from a matched entity'},
+  {k: 'rrf_k', g: 'q', t: 'Fusion constant (α)', h: 'Reciprocal Rank Fusion constant for merging ranked lists'},
+  {k: 'candidate_pool', g: 'q', t: 'Candidate pool', h: 'Results fetched per search before merging'},
+  {k: 'max_loops', g: 'q', t: 'Max retry loops', h: 'Extra graph passes when evidence looks thin'},
+  {k: 'chunk_size', g: 'i', t: 'Chunk size (tokens)', h: 'How big each text piece is'},
+  {k: 'chunk_overlap', g: 'i', t: 'Chunk overlap (tokens)', h: 'Shared tokens between neighbouring chunks'}
+];
+const HPS = {saved: null, limits: {}, defaults: {}, polling: null};
+function hpRender(p) {
+  HPS.saved = p.runtime; HPS.limits = p.limits; HPS.defaults = p.defaults;
+  const row = f => `<div class="hpf"><label for="hp_${f.k}">${f.t}</label><input type="number" id="hp_${f.k}" data-k="${f.k}" min="${p.limits[f.k][0]}" max="${p.limits[f.k][1]}" value="${p.runtime[f.k]}"><small>${f.h} (${p.limits[f.k][0]}&ndash;${p.limits[f.k][1]})</small></div>`;
+  $('#hp_q').innerHTML = HP.filter(f => f.g === 'q').map(row).join(''); $('#hp_i').innerHTML = HP.filter(f => f.g === 'i').map(row).join('');
+  document.querySelectorAll('.hpf input').forEach(i => i.oninput = hpDirty);
+  const m = p.index, rt = p.runtime;
+  $('#hpindex').innerHTML = (m ? `<div class="note" style="margin-top:8px">Current index: <b>${m.n_chunks}</b> chunks, built with size <b>${m.chunk_size}</b> / overlap <b>${m.chunk_overlap}</b>${m.built_at ? ' on ' + esc(m.built_at.replace('T', ' ').slice(0, 16)) : ''}.</div>`
+    : '<div class="note" style="margin-top:8px">Current index was built with the spec defaults (600 / 60).</div>')
+    + (p.needs_reindex ? `<div class="hpwarn">Saved chunk settings (${rt.chunk_size} / ${rt.chunk_overlap}) differ from the index. Press <b>Apply &amp; re-index</b> to use them (about 2&ndash;3 minutes, ~60 LLM calls).</div>` : '<div class="hpok">Index matches the saved chunk settings.</div>');
+  hpDirty();
+}
+function hpValues() { const o = {}; document.querySelectorAll('.hpf input').forEach(i => o[i.dataset.k] = i.value === '' ? NaN : parseInt(i.value, 10)); return o; }
+function hpDirty() {
+  const v = hpValues(); let bad = false;
+  document.querySelectorAll('.hpf input').forEach(i => { const k = i.dataset.k, [lo, hi] = HPS.limits[k]; const wrong = !(v[k] >= lo && v[k] <= hi);
+    i.classList.toggle('bad', wrong); i.classList.toggle('dirty', !wrong && v[k] !== HPS.saved[k]); bad = bad || wrong; });
+  if (v.chunk_overlap >= v.chunk_size) { $('#hp_chunk_overlap').classList.add('bad'); bad = true; }
+  const dirty = Object.keys(v).some(k => v[k] !== HPS.saved[k]);
+  $('#hpsave').disabled = bad || !dirty;
+  $('#hpmsg').innerHTML = bad ? '<span style="color:#c62828">Fix the highlighted values (overlap must be smaller than chunk size).</span>' : (dirty ? 'Unsaved changes.' : '');
+}
+async function hpSave() {
+  try { const p = await api('/api/settings', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(hpValues())}); hpRender(p); $('#hpmsg').innerHTML = '<span style="color:#2e7d32">Saved.</span>' + (p.needs_reindex ? ' Chunk settings changed: re-index to apply them.' : ' Applies to your next question.'); return p; }
+  catch (e) { $('#hpmsg').innerHTML = '<span style="color:#c62828">' + esc(e.message) + '</span>'; return null; }
+}
+$('#hpsave').onclick = hpSave;
+$('#hpreset').onclick = () => { Object.entries(HPS.defaults).forEach(([k, v]) => { const i = $('#hp_' + k); if (i) i.value = v; }); hpDirty(); hpSave(); };
+$('#hpreindex').onclick = async () => {
+  if (!await hpSave() && !$('#hpsave').disabled) return;
+  try { await api('/api/reindex', {method: 'POST'}); rxPoll(); } catch (e) { $('#hpmsg').innerHTML = '<span style="color:#c62828">' + esc(e.message) + '</span>'; }
+};
+function rxPoll() {
+  clearTimeout(HPS.polling);
+  api('/api/reindex/status').then(s => {
+    const run = s.status === 'running';
+    $('#rx').style.display = (run || s.status === 'done' || s.status === 'error') && s.started ? 'block' : 'none';
+    $('#rxbar').style.width = Math.round((s.progress || 0) * 100) + '%'; $('#rxbar').style.background = s.status === 'error' ? '#c62828' : '';
+    $('#rxtxt').innerHTML = run ? `<span class="spin"></span>Re-indexing: <b>${esc(s.step)}</b> (${Math.round((s.progress || 0) * 100)}%). You can keep asking questions: the old index stays active until this finishes.`
+      : (s.status === 'done' ? '<span style="color:#2e7d32">' + esc(s.message) + '</span> Re-run the benchmark in Tab 5 to refresh its numbers.' : esc(s.message));
+    ['#hpsave', '#hpreset', '#hpreindex'].forEach(b => { if (b !== '#hpsave') $(b).disabled = run; });
+    if (run) HPS.polling = setTimeout(rxPoll, 1500); else if (s.status === 'done') api('/api/settings').then(hpRender);
+  }).catch(() => {});
+}
+
+const SEG = [['retrieval', 'Retrieval', '#D04A02'], ['hyde', 'HyDE passages', '#c58bff'], ['graph', 'Graph traversal', '#1b1b1b'], ['llm', 'LLM answer', '#2e7d32'], ['other', 'Other', '#bbb']];
+function latencySegs(t) {
+  const hyde = t.hyde_generation || 0, v = {retrieval: Math.max(0, (t.retrieval || 0) - hyde), hyde, graph: t.graph || 0, llm: t.llm || 0};
+  v.other = Math.max(0, (t.total || 0) - v.retrieval - v.hyde - v.graph - v.llm); return v;
+}
+function stackBar(t) {
+  const v = latencySegs(t), tot = Math.max(1, t.total || 1);
+  return `<div class="stack">${SEG.map(([k, , c]) => v[k] >= 1 ? `<i style="width:${v[k] / tot * 100}%;background:${c}" title="${k}: ${Math.round(v[k])} ms"></i>` : '').join('')}</div>
+    <div class="lg">${SEG.filter(([k]) => v[k] >= 1).map(([k, l, c]) => `<span><b style="background:${c}"></b>${l} ${Math.round(v[k])} ms</span>`).join('')}</div>`;
+}
+const faithTxt = f => f === 'pending' ? '<span class="spin"></span>scoring&hellip;' : (f === 'error' ? 'judge failed' : (f == null ? 'N/A' : num(f)));
+function renderLast(d) {
+  const r = d.last;
+  if (!r) { $('#lq').innerHTML = '<div class="card note">Ask a question in Tab 1 and its live KPIs will appear here: latency breakdown, faithfulness and (when ground truth exists) retrieval recall.</div>'; $('#hist').innerHTML = ''; return; }
+  const t = r.timings_ms || {}, gl = (d.graph_level || {}).entity_resolution_accuracy;
+  $('#lq').innerHTML = `<div class="card"><div class="ahead"><span class="badge ${esc(r.engine)}">${ENG[r.engine]}</span><span class="pill">${esc(r.ts.replace('T', ' ').slice(11, 19))} UTC</span><span class="pill">${r.n_sources} sources</span>${r.loops ? `<span class="pill">${r.loops} retry loop(s)</span>` : ''}</div>
+      <div style="font-size:15px"><b>${esc(r.question)}</b></div>
+      <div class="kpis">
+        <div class="card"><h3>End-to-end latency</h3><div class="v">${t.total != null ? (t.total / 1000).toFixed(1) + ' s' : 'N/A'}</div>${stackBar(t)}</div>
+        <div class="card"><h3>Faithfulness (0&ndash;1)</h3><div class="v">${faithTxt(r.faithfulness)}</div><div class="s">Share of this answer's claims supported by its sources (LLM judge).</div></div>
+        <div class="card"><h3>Retrieval Context Recall</h3><div class="v">${r.rcr == null ? 'N/A' : pct(r.rcr)}</div><div class="s">${r.rcr == null ? 'No ground truth for this question. <a href="#" class="gtjump" data-q="' + esc(r.question) + '">Provide the expected facts</a> below to measure recall.' : 'Measured against ground truth from the ' + (r.rcr_basis === 'you' ? 'facts you provided' : 'built-in test set') + '.'}</div></div>
+        <div class="card"><h3>Entity-relation resolution</h3><div class="v">${gl == null ? 'N/A' : pct(gl)}</div><div class="s">Graph-level: measured on the whole graph, so it does not change per question.${r.engine === 'graph' && (r.seeds || []).length ? '<br>Entities matched in this question: <b>' + r.seeds.map(esc).join(', ') + '</b>' : ''}</div></div>
+      </div></div>`;
+  document.querySelectorAll('.gtjump').forEach(a => a.onclick = e => { e.preventDefault(); gtOpen(a.dataset.q); });
+  $('#hist').innerHTML = '<tr><th>Time (UTC)</th><th>Engine</th><th>Question</th><th>Latency</th><th>Faithfulness</th><th>Recall</th><th>Sources</th></tr>'
+    + d.history.map(h => `<tr><td>${esc(h.ts.slice(11, 19))}</td><td>${ENG[h.engine]}</td><td>${esc(h.question.length > 70 ? h.question.slice(0, 69) + '…' : h.question)}</td><td>${h.timings_ms.total != null ? (h.timings_ms.total / 1000).toFixed(1) + ' s' : '-'}</td><td>${faithTxt(h.faithfulness)}</td><td>${h.rcr == null ? 'N/A' : pct(h.rcr)}</td><td>${h.n_sources}</td></tr>`).join('');
+}
+/* ground truth (Tab 4) */
+const GT = {timer: null, test: false, lastQ: null};
+async function gtRefresh() {
+  const q = $('#gtq').value.trim();
+  try {
+    const d = await api('/api/ground-truth?question=' + encodeURIComponent(q));
+    GT.test = d.source === 'test set';
+    $('#gtf').value = d.facts.join('\n'); $('#gtf').readOnly = GT.test; $('#gtsave').disabled = GT.test || q.length < 3; $('#gtclear').disabled = GT.test || d.source !== 'you';
+    $('#gtstatus').innerHTML = !q ? '' : d.source === 'test set' ? '<span style="color:#2e7d32">Built-in test question: ground truth is fixed (' + d.facts.length + ' facts).</span>'
+      : d.source === 'you' ? '<span style="color:#2e7d32">Your ground truth is saved (' + d.facts.length + ' facts).</span>' : '<span style="color:#8a4b00">No ground truth yet for this question, so recall shows N/A. Add the facts below.</span>';
+    $('#gtlist').innerHTML = d.saved.length ? '<div class="note"><b>Saved by you</b></div>' + d.saved.map(x => `<span class="xchip" style="background:#f4f4f4;border-color:#ddd;color:#333">${esc(x.question.length > 60 ? x.question.slice(0, 59) + '…' : x.question)} (${x.facts.length})<button data-q="${esc(x.question)}" style="color:#D04A02" title="Open">open</button></span>`).join('') : '';
+    $('#gtlist').onclick = e => { const b = e.target.closest('button[data-q]'); if (b) gtOpen(b.dataset.q); };
+  } catch (e) { $('#gtstatus').textContent = 'Could not load ground truth: ' + e.message; }
+}
+function gtOpen(q) { document.querySelectorAll('#nav button')[3].click(); $('#gtq').value = q; gtRefresh(); $('#gtcard').scrollIntoView({behavior: 'smooth', block: 'center'}); }
+$('#gtq').oninput = () => { clearTimeout(GT.timer); GT.timer = setTimeout(gtRefresh, 350); };
+$('#gtsave').onclick = async () => {
+  const facts = $('#gtf').value.split('\n').map(x => x.trim()).filter(Boolean);
+  if (!facts.length) { $('#gtmsg').innerHTML = '<span style="color:#c62828">Enter at least one fact.</span>'; return; }
+  try { const d = await api('/api/ground-truth', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: $('#gtq').value.trim(), facts})});
+    $('#gtmsg').innerHTML = '<span style="color:#2e7d32">Saved.</span>' + (d.rescored ? ' Recall updated for your earlier answer.' : ''); await gtRefresh(); loadTelemetry(); }
+  catch (e) { $('#gtmsg').innerHTML = '<span style="color:#c62828">' + esc(e.message) + '</span>'; }
+};
+$('#gtclear').onclick = async () => {
+  try { await api('/api/ground-truth', {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: $('#gtq').value.trim(), facts: []})}); $('#gtmsg').textContent = 'Removed.'; await gtRefresh(); loadTelemetry(); }
+  catch (e) { $('#gtmsg').innerHTML = '<span style="color:#c62828">' + esc(e.message) + '</span>'; }
+};
+let teleTimer = null;
+async function loadTelemetry() {
+  clearTimeout(teleTimer);
+  try { const d = await api('/api/telemetry'); renderLast(d);
+    if ($('#t4').classList.contains('on') && d.history.some(h => h.faithfulness === 'pending')) teleTimer = setTimeout(loadTelemetry, 2000);
+  } catch (e) { $('#lq').innerHTML = '<div class="card note">Could not load telemetry: ' + esc(e.message) + '</div>'; }
+}
+async function loadDash() {
+  try { hpRender(await api('/api/settings')); } catch (e) { $('#hp_q').innerHTML = '<div class="note">Could not load settings: ' + esc(e.message) + '</div>'; }
+  rxPoll(); await loadTelemetry();
+  const lq = state.lastQ || (await api('/api/telemetry').then(d => d.last && d.last.question).catch(() => null));
+  if (lq && lq !== GT.lastQ) { GT.lastQ = lq; $('#gtq').value = lq; }
+  gtRefresh();
+}
+
+/* ---------- tab 5: benchmark ---------- */
+function bestIdx(vals, hi) { const f = vals.map(v => v == null ? null : Number(v)); const ok = f.filter(v => v != null); if (!ok.length) return -1; const t = hi ? Math.max(...ok) : Math.min(...ok); return f.indexOf(t); }
+function summaryTable(s, claims) {
+  const E = ['standard', 'hyde', 'graph'];
+  const rows = [
+    ['Retrieval Context Recall', 'rcr', true, pct], ['Faithfulness (0-1)', 'faithfulness', true, num],
+    ['Entity-Relation Resolution Accuracy', 'entity_resolution_accuracy', true, pct], ['Avg latency (measured)', 'latency_ms', false, ms]
+  ];
+  let h = '<tr><th>KPI</th>' + E.map(e => `<th>${ENG[e]}</th>`).join('') + '</tr>';
+  rows.forEach(([lab, key, hi, f]) => {
+    const vals = E.map(e => (s[e] || {})[key]); const b = bestIdx(vals, hi);
+    h += `<tr><td><b>${lab}</b></td>${vals.map((v, i) => `<td class="${i === b ? 'best' : ''}">${f(v)}</td>`).join('')}</tr>`;
+  });
+  if (claims) h += `<tr><td><b>Latency claimed in spec</b></td>${E.map(e => `<td>${claims[e] != null ? '~' + claims[e].toLocaleString() + ' ms' : 'N/A'}</td>`).join('')}</tr>`;
+  return h;
+}
+function barBlock(title, s, key, f, max) {
+  const E = ['standard', 'hyde', 'graph'], cls = {standard: '', hyde: 'h', graph: 'g'};
+  const vals = E.map(e => (s[e] || {})[key]); const m = max || Math.max(1, ...vals.filter(v => v != null).map(Number));
+  return `<div class="card" style="flex:1;min-width:260px"><b>${title}</b><table class="bars">${E.map((e, i) => `<tr><td style="width:90px">${ENG[e]}</td><td style="width:100%"><div class="bar ${cls[e]}" style="width:${vals[i] == null ? 0 : Math.max(1, Number(vals[i]) / m * 100)}%"></div></td><td>${f(vals[i])}</td></tr>`).join('')}</table></div>`;
+}
+$('#runbm').onclick = async () => {
+  $('#runbm').disabled = true; $('#bmout').innerHTML = ''; const t0 = Date.now();
+  const tick = setInterval(() => $('#bmst').innerHTML = `<span class="spin"></span>Running all questions on all 3 engines&hellip; ${Math.round((Date.now() - t0) / 1000)}s (can take up to ~2 minutes)`, 500);
+  try {
+    const r = await api('/api/benchmark', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'});
+    await loadBmLast(); $('#bmst').textContent = 'Done in ' + Math.round((Date.now() - t0) / 1000) + 's.';
+  } catch (e) { $('#bmst').innerHTML = '<span style="color:#c62828">Benchmark failed: ' + esc(e.message) + '</span>'; }
+  clearInterval(tick); $('#runbm').disabled = false;
+};
+function renderBm(r) {
+  const E = ['standard', 'hyde', 'graph'], s = r.summary || {}, claims = (r.spec_claims || {}).latency_ms || null;
+  let h = '<h2>Summary</h2><table class="t">' + summaryTable(s, claims) + '</table>';
+  h += '<h2>Charts</h2><div class="row" style="align-items:stretch">' + barBlock('Retrieval Context Recall', s, 'rcr', pct, 1) + barBlock('Faithfulness', s, 'faithfulness', num, 1) + barBlock('Avg latency (ms)', s, 'latency_ms', ms) + '</div>';
+  h += '<h2>Per-question results</h2><table class="t"><tr><th>#</th><th>Question</th><th>Type</th>' + E.map(e => `<th>${ENG[e]}<br><small>RCR / Faith / ms</small></th>`).join('') + '</tr>';
+  (r.rows || []).forEach(row => {
+    h += `<tr><td>${esc(row.id)}</td><td>${esc(row.question)}${row.expected && row.expected.length ? '<div class="note">Expected: ' + row.expected.map(esc).join('; ') + '</div>' : ''}</td><td>${esc(row.type)}</td>`;
+    E.forEach(e => { const x = (row.results || {})[e] || {};
+      h += `<td>${pct(x.rcr)} / ${num(x.faithfulness)} / ${ms(x.latency_ms)}<details><summary>answer</summary><div class="md" style="font-size:12px;max-width:340px">${md(x.answer)}</div></details></td>`; });
+    h += '</tr>';
+  });
+  $('#bmout').innerHTML = h + '</table>';
+}
+$('#csv').onclick = () => {
+  if (!state.bm) return;
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const lines = [['id', 'type', 'question', 'engine', 'rcr', 'faithfulness', 'latency_ms', 'answer'].join(',')];
+  (state.bm.rows || []).forEach(r => ['standard', 'hyde', 'graph'].forEach(e => { const x = (r.results || {})[e] || {};
+    lines.push([r.id, r.type, r.question, e, x.rcr, x.faithfulness, x.latency_ms, x.answer].map(q).join(',')); }));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'})); a.download = 'benchmark.csv'; a.click();
+};
+
+
+/* ---------- tab 5: modes, stale banner, compare-all ---------- */
+const FIELD_LABEL = {top_k_standard: 'Top-K Standard', top_k_hyde: 'Top-K HyDE', top_k_graph: 'Top-K Graph', hyde_passages: 'HyDE passages', hop_radius: 'hop radius', rrf_k: 'fusion constant', candidate_pool: 'candidate pool', max_loops: 'max loops', chunk_size: 'chunk size', chunk_overlap: 'chunk overlap'};
+function setMode(m) {
+  $('#m1').classList.toggle('on', m === 'A'); $('#m2').classList.toggle('on', m === 'B');
+  $('#bmA').style.display = m === 'A' ? '' : 'none'; $('#bmB').style.display = m === 'B' ? '' : 'none';
+  if (m === 'B') prefillCompare();
+}
+$('#m1').onclick = () => setMode('A'); $('#m2').onclick = () => setMode('B');
+async function cgtUpdate() {
+  const q = $('#cq').value.trim(); if (q.length < 3) { $('#cgt').innerHTML = ''; return; }
+  try { const d = await api('/api/ground-truth?question=' + encodeURIComponent(q));
+    $('#cgt').innerHTML = d.facts.length ? `<div class="hpok">Ground truth found: ${d.facts.length} expected facts (${d.source === 'you' ? 'from Tab 4' : 'built-in test set'}). Recall will be measured.</div>`
+      : '<div class="hpwarn">No ground truth for this question, so recall will show N/A. <a href="#" id="cgtjump">Provide the expected facts in Tab 4</a> to measure it.</div>';
+    const j = $('#cgtjump'); if (j) j.onclick = e => { e.preventDefault(); gtOpen(q); };
+  } catch (e) {}
+}
+let cgtTimer = null; $('#cq').addEventListener('input', () => { clearTimeout(cgtTimer); cgtTimer = setTimeout(cgtUpdate, 350); });
+async function prefillCompare() {
+  if ($('#cq').value) { cgtUpdate(); return; }
+  if (state.lastQ) { $('#cq').value = state.lastQ; $('#carea').value = state.lastArea || 'tax'; cgtUpdate(); return; }
+  try { const d = await api('/api/telemetry'); if (d.last && !$('#cq').value) { $('#cq').value = d.last.question; $('#carea').value = d.last.area || 'tax'; cgtUpdate(); } } catch (e) {}   // survives a page reload
+}
+function setBmMeta(r) {
+  const s = r.settings, line = s ? `Run with: chunk ${s.chunk_size}/${s.chunk_overlap} &middot; Top-K ${s.top_k_standard}/${s.top_k_hyde}/${s.top_k_graph} &middot; HyDE N=${s.hyde_passages} &middot; hops k=${s.hop_radius} &middot; fusion ${s.rrf_k}` : '';
+  let h = '';
+  if (r.stale === true) h = `<div class="hpwarn">These results were produced with <b>different settings</b> than the current ones (${Object.entries(r.changed_settings).map(([k, [a, b]]) => `${FIELD_LABEL[k] || k}: ${a} &rarr; ${b}`).join(', ')}). Run the benchmark again to refresh them.</div>`;
+  else if (r.stale === null) h = '<div class="hpwarn">These results were produced before settings were recorded, so they may not match your current settings. Run the benchmark again to refresh them.</div>';
+  else if (r.stale === false) h = '<div class="hpok">Results match your current settings.</div>';
+  $('#bmstale').innerHTML = h + (line ? `<div class="note" style="margin-top:6px">${line}</div>` : '');
+}
+async function loadBmLast() { try { const r = await api('/api/benchmark/last'); if (r && r.summary) { state.bm = r; renderBm(r); setBmMeta(r); $('#csv').disabled = false; $('#bmst').textContent = 'Showing the last saved benchmark run.'; } } catch (e) {} }
+
+$('#runcmp').onclick = async () => {
+  const q = $('#cq').value.trim(); if (q.length < 3) { $('#cmpst').textContent = 'Type a question first.'; return; }
+  $('#runcmp').disabled = true; $('#cmpout').innerHTML = ''; const t0 = Date.now();
+  const tick = setInterval(() => $('#cmpst').innerHTML = `<span class="spin"></span>Running Standard, HyDE and Graph RAG in parallel&hellip; ${Math.round((Date.now() - t0) / 1000)}s`, 400);
+  try {
+    const r = await api('/api/compare', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: q, practice_area: $('#carea').value, restrict_to_area: $('#crestrict').checked})});
+    renderCompare(r); $('#cmpst').textContent = 'Done in ' + Math.round((Date.now() - t0) / 1000) + 's.';
+  } catch (e) { $('#cmpst').innerHTML = '<span style="color:#c62828">Compare failed: ' + esc(e.message) + '</span>'; }
+  clearInterval(tick); $('#runcmp').disabled = false;
+};
+function renderCompare(r) {
+  const E = ['standard', 'hyde', 'graph'], sm = r.summary || {}, win = (key, e) => (sm[key] || []).includes(e) && (sm[key] || []).length < 3 ? '<span class="win">best</span>' : '';
+  const names = k => (sm[k] || []).map(e => ENG[e]).join(' & ') || 'n/a';
+  let h = `<div class="sumstrip"><span>&#9201; Fastest: <b>${names('fastest')}</b></span><span>&#10003; Most faithful: <b>${names('most_faithful')}</b></span><span>&#9906; Best recall: <b>${r.ground_truth ? names('best_recall') : 'n/a (no ground truth)'}</b></span>
+    ${r.ground_truth ? `<span class="note">Recall measured against ${r.ground_truth.length} expected facts (${r.ground_truth_source === 'you' ? 'ground truth from Tab 4' : 'built-in test set'}).</span>` : ''}</div><div class="cmpgrid">`;
+  E.forEach(e => {
+    const x = r.results[e];
+    if (!x || x.error) { h += `<div class="card"><span class="badge ${e}">${ENG[e]}</span><p style="color:#c62828">${esc((x || {}).error || 'No result')}</p></div>`; return; }
+    const t = x.timings_ms, {body, est} = splitFooter(x.answer), src = x.sources || [];
+    h += `<div class="card"><div class="ahead"><span class="badge ${e}">${ENG[e]}</span></div>${stackBar(t)}
+      <table class="mini2"><tr><td>Total time</td><td>${(t.total / 1000).toFixed(1)} s ${win('fastest', e)}</td></tr>
+      <tr><td>Faithfulness</td><td>${x.faithfulness == null ? 'N/A' : num(x.faithfulness)} ${win('most_faithful', e)}</td></tr>
+      <tr><td>Retrieval recall</td><td>${x.rcr == null ? 'N/A' : pct(x.rcr)} ${win('best_recall', e)}</td></tr>
+      <tr><td>Sources used</td><td>${src.length}</td></tr>
+      <tr><td>Output tokens</td><td>${x.usage && x.usage.output_tokens != null ? Number(x.usage.output_tokens).toLocaleString() : 'N/A'}</td></tr>
+      ${e === 'graph' ? `<tr><td>Entities matched / retry loops</td><td>${(x.seeds || []).length} / ${x.loops || 0}</td></tr>` : ''}</table>
+      <div class="cmpans md">${linkCites(md(body))}</div>
+      <details class="src"><summary>Sources (${src.length})</summary><ol>${src.map((s, i) => `<li><b>[${i + 1}]</b> ${esc(s.doc_id)} &middot; ${esc(prettyFile(s.source_file))}${s.location ? ' &middot; <small>' + esc(s.location) + '</small>' : ''}</li>`).join('')}</ol></details></div>`;
+  });
+  $('#cmpout').innerHTML = h + '</div>';
+}
+
+loadBmLast();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Plan Silver Coverage Policy
+
+## Imaging
+Plan Silver covers MRI and CT scans only when ordered by a specialist. Prior authorization is required for both MRI and CT. The copay for MRI is $150 and the copay for CT is $120.
+
+## Medications
+Plan Silver covers metformin as a Tier 1 drug with a $10 copay. Lisinopril is Tier 2 with a $25 copay. Warfarin is Tier 3 with a $40 copay.
+
+## Emergency Care
+Emergency room visits are covered at 70 percent after the deductible. Ambulance transport is covered at 70 percent when medically necessary.
+
+## Preventive Care
+Annual wellness visits, flu shots and routine vaccines are covered at no cost under Plan Silver and Plan Gold when delivered in network.

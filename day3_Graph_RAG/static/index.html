@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8"><title>GraphRAG · LangGraph + Sonnet 5.5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:#0b0f1a;color:#dde;display:flex;height:100vh}
+#side{width:380px;padding:16px;overflow:auto;background:#121830;border-right:1px solid #223}
+#view{flex:1;position:relative}canvas{display:block}
+h1{font-size:18px;margin:0 0 12px}h3{margin:14px 0 6px;font-size:13px;color:#8ab}
+textarea,button,input{width:100%;font:inherit;border-radius:6px;border:1px solid #334;background:#0b0f1a;color:#dde;padding:8px}
+button{background:#3b6cf6;border:0;cursor:pointer;margin-top:6px}button:disabled{opacity:.5}
+#ans{white-space:pre-wrap;background:#0b0f1a;padding:10px;border-radius:6px;min-height:40px}
+#tr{font:12px monospace;color:#9ab;max-height:180px;overflow:auto}
+#tip{position:absolute;pointer-events:none;background:#000c;padding:4px 8px;border-radius:4px;display:none;font-size:12px}
+#legend{position:absolute;left:12px;bottom:12px;font-size:12px}#legend span{display:inline-block;margin-right:10px}
+#stat{color:#8ab;font-size:12px;margin-top:4px}
+</style></head><body>
+<div id="side"><h1>🕸️ GraphRAG</h1>
+<h3>Upload document (optional · .txt / .md)</h3><div style="font-size:12px;color:#8ab;margin-bottom:6px">3 sample docs are already loaded - upload only to add more.</div><input type="file" id="f" accept=".txt,.md"><button id="up">Upload &amp; index</button><div id="stat"></div>
+<h3>Ask a question</h3><textarea id="q" rows="3">Which company that supplies the Kepler Wanderer probe's LiDAR sensors is now headed by someone working under Marcus Chen?</textarea>
+<button id="ask">Ask</button><h3>Answer</h3><div id="ans"></div><h3>Retrieved triples</h3><div id="tr"></div></div>
+<div id="view"><div id="tip"></div><div id="legend"></div></div>
+<script>
+const $=id=>document.getElementById(id), view=$('view');
+let hl=new Set(),G={nodes:[],edges:[]},P=[],idx={},hover=null;
+const colors=['#4f8cff','#ff7a59','#3ddc97','#ffd166','#c77dff','#ef476f','#06d6a0','#8ecae6'],typeColor={};
+const cv=document.createElement('canvas');view.appendChild(cv);const ctx=cv.getContext('2d');
+let W=0,H=0,rotY=0.5,rotX=-0.3,zoom=1,drag=false,px=0,py=0,mx=-1,my=-1;
+function resize(){W=view.clientWidth;H=view.clientHeight;cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener('resize',resize);resize();
+function fib(i,n){const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),t=Math.PI*(1+Math.sqrt(5))*i;return[Math.cos(t)*r,y,Math.sin(t)*r]}
+let base=[];// unit-sphere positions
+function proj(v,h){ // v unit-ish vector, h = radius multiplier
+ let[x,y,z]=v;x*=h;y*=h;z*=h;
+ const cy=Math.cos(rotY),sy=Math.sin(rotY),cx=Math.cos(rotX),sx=Math.sin(rotX);
+ let x1=x*cy+z*sy,z1=-x*sy+z*cy,y1=y*cx-z1*sx,z2=y*sx+z1*cx;
+ const R=Math.min(W,H)*.36*zoom,f=3.2/(3.2-z2*.6);
+ return{x:W/2+x1*R*f,y:H/2-y1*R*f,z:z2,f}}
+function arcPts(a,b){const pts=[],d=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+ for(let k=0;k<=14;k++){const t=k/14;let v=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+  const l=Math.hypot(...v)||1;const lift=1+d*.08*Math.sin(Math.PI*t);pts.push([v[0]/l,v[1]/l,v[2]/l,lift])}return pts}
+async function load(){
+ G=await (await fetch('/graph')).json();
+ const nodes=[...G.nodes].sort((a,b)=>a.type.localeCompare(b.type)||b.degree-a.degree);
+ G.nodes=nodes;idx={};
+ nodes.forEach((n,i)=>{if(!typeColor[n.type])typeColor[n.type]=colors[Object.keys(typeColor).length%colors.length];n.p=fib(i,nodes.length);idx[n.id]=n});
+ G.edges.forEach(e=>{const a=idx[e.source],b=idx[e.target];e.arc=(a&&b&&a!==b)?arcPts(a.p,b.p):null});
+ $('legend').innerHTML=Object.entries(typeColor).map(([t,c])=>`<span style="color:${c}">● ${t}</span>`).join('');
+ $('stat').textContent=`${G.nodes.length} nodes · ${G.edges.length} edges`}
+function draw(){
+ requestAnimationFrame(draw);if(!drag&&!hover)rotY+=.003;
+ ctx.clearRect(0,0,W,H);
+ const R=Math.min(W,H)*.36*zoom;
+ const g=ctx.createRadialGradient(W/2-R*.3,H/2-R*.3,R*.1,W/2,H/2,R*1.05);g.addColorStop(0,'#1c2a5a');g.addColorStop(1,'#0e1530');
+ ctx.beginPath();ctx.arc(W/2,H/2,R*1.02,0,7);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='#2a3a78';ctx.lineWidth=1;ctx.stroke();
+ // graticule
+ ctx.strokeStyle='#ffffff10';for(let lat=-60;lat<=60;lat+=30){ctx.beginPath();for(let k=0;k<=48;k++){const a=k/48*6.283,r=Math.cos(lat*Math.PI/180),q=proj([Math.cos(a)*r,Math.sin(lat*Math.PI/180),Math.sin(a)*r],1);k?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)}ctx.stroke()}
+ // edges
+ const anyHl=hl.size>0;
+ G.edges.forEach(e=>{if(!e.arc)return;const on=hl.has(e.source)&&hl.has(e.target);
+  const q=e.arc.map(v=>proj(v,v[3]));ctx.beginPath();q.forEach((c,i)=>i?ctx.lineTo(c.x,c.y):ctx.moveTo(c.x,c.y));
+  const front=q[7].z>0;ctx.strokeStyle=on?'#ffffff':'#7f93d0';ctx.globalAlpha=on?1:(anyHl?.07:(front?.5:.15));ctx.lineWidth=on?2:1;ctx.stroke()});
+ ctx.globalAlpha=1;
+ // nodes (back to front)
+ const pts=G.nodes.map(n=>({n,q:proj(n.p,1)})).sort((a,b)=>a.q.z-b.q.z);hover=null;
+ pts.forEach(({n,q})=>{const on=hl.has(n.id),r=(3+Math.min(n.degree,8)*.9)*q.f*(on?1.5:1)*Math.sqrt(zoom);
+  if(q.z>0&&Math.hypot(mx-q.x,my-q.y)<r+4)hover={n,q};
+  ctx.globalAlpha=q.z>0?1:.3;if(anyHl&&!on)ctx.globalAlpha*=.35;
+  ctx.beginPath();ctx.arc(q.x,q.y,r,0,7);ctx.fillStyle=on?'#fff':typeColor[n.type];ctx.fill();
+  if(on||(q.z>.55&&G.nodes.length<60)){ctx.globalAlpha=1;ctx.fillStyle=on?'#fff':'#c8d2f0';ctx.font='11px system-ui';ctx.fillText(n.label,q.x+r+3,q.y+3)}});
+ ctx.globalAlpha=1;
+ const t=$('tip');if(hover){t.style.display='block';t.style.left=mx+14+'px';t.style.top=my+14+'px';t.textContent=hover.n.label+' ('+hover.n.type+')'}else t.style.display='none'}
+cv.onmousedown=e=>{drag=true;px=e.clientX;py=e.clientY};
+addEventListener('mouseup',()=>drag=false);
+cv.onwheel=e=>{zoom=Math.min(2.2,Math.max(.5,zoom-e.deltaY*.001));e.preventDefault()};
+cv.onmousemove=e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+ if(drag){rotY+=(e.clientX-px)*.008;rotX=Math.max(-1.5,Math.min(1.5,rotX-(e.clientY-py)*.008));px=e.clientX;py=e.clientY}};
+cv.onmouseleave=()=>{mx=my=-1};
+$('ask').onclick=async()=>{const b=$('ask');b.disabled=true;$('ans').textContent='Thinking…';
+ try{const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('q').value})});
+  const d=await r.json();$('ans').textContent=d.answer;$('tr').textContent=(d.triples||[]).join('\n');hl=new Set(d.nodes||[])}
+ catch(e){$('ans').textContent='Error: '+e}b.disabled=false};
+$('up').onclick=async()=>{const f=$('f').files[0];if(!f){$('stat').textContent='Choose a file first';return}const b=$('up');b.disabled=true;$('stat').textContent='Indexing with Sonnet 5.5…';
+ const fd=new FormData();fd.append('file',f);const r=await fetch('/upload',{method:'POST',body:fd});
+ if(!r.ok){$('stat').textContent='Upload failed: '+(await r.text())}else{hl=new Set();await load()}b.disabled=false};
+draw();load().catch(e=>$('stat').textContent='Graph load error: '+e);
+</script></body></html>

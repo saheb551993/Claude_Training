@@ -1,0 +1,11 @@
+SAMPLE DOCUMENT (fictional) - Wet-Stock Reconciliation SOP
+
+1. Daily dips. At close of business each site records a manual dip reading for every underground storage tank (UST) and compares it with the automatic tank gauge (ATG) reading. The two readings must agree within 0.5 percent of tank capacity.
+
+2. Daily reconciliation. Opening stock plus deliveries minus metered sales gives expected closing stock. The difference from actual closing stock is the variance.
+
+3. Tolerance. A daily variance within 0.5 percent of throughput is normal. A variance above 0.5 percent for two consecutive days triggers an investigation. A single-day variance above 1.0 percent triggers an immediate investigation.
+
+4. Investigation steps. Check delivery dockets against ATG delivery records, check for pump calibration drift, check for unrecorded drive-offs, then run a tank tightness test. Escalate to the Regional Operations Manager if the cause is not found within 48 hours.
+
+5. Unleaded and diesel are reconciled separately. Month-end reconciliation is signed off by the site manager by the 3rd business day.

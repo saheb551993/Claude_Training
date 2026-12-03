@@ -1,0 +1,3 @@
+Atlas Labs is an AI research lab based in London, funded by Orion Systems. Atlas Labs developed the Meridian language model, which was trained by researcher Dr. Priya Raman.
+Dr. Priya Raman previously worked at Quantum Bridge Institute, where she collaborated with Elena Marsh on reinforcement learning for robotics. Quantum Bridge Institute is located in Zurich.
+The Meridian model is used by Nova Dynamics robots for natural language control. Marcus Chen announced that Meridian will be deployed on Pulse Energy grid systems in 2025.

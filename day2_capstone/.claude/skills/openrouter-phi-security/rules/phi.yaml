@@ -1,0 +1,59 @@
+# High-confidence PHI/PII patterns. Files under allow_synthetic_paths that carry the
+# SYNTHETIC marker are exempt (corpus + test fixtures contain deliberate fake PHI).
+- id: PHI-001
+  severity: critical
+  kind: regex
+  description: SSN-like identifier
+  pattern: '\b\d{3}-\d{2}-\d{4}\b'
+  scope: ['*']
+  exclude: ['.git/*', 'data/index/*']
+  allow_synthetic: true
+  fix: Use a typed placeholder such as [SSN]; fake PHI belongs only in SYNTHETIC fixtures.
+
+- id: PHI-002
+  severity: critical
+  kind: regex
+  description: Email address (non-example domain)
+  pattern: '(?i)\b[A-Z0-9._%+\-]+@(?!example\.(?:com|org|net)\b)[A-Z0-9.\-]+\.[A-Z]{2,}\b'
+  scope: ['*']
+  exclude: ['.git/*', 'data/index/*', 'CHANGELOG.md']
+  allow_synthetic: true
+  fix: Use a typed placeholder or an example.com address.
+
+- id: PHI-003
+  severity: critical
+  kind: regex
+  description: Phone number
+  pattern: '\b\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b'
+  scope: ['*']
+  exclude: ['.git/*', 'data/index/*']
+  allow_synthetic: true
+  fix: Use a typed placeholder such as [PHONE].
+
+- id: PHI-004
+  severity: critical
+  kind: regex
+  description: Medical record number
+  pattern: '(?i)\bMRN\s*[:#]?\s*\d{6,10}\b'
+  scope: ['*']
+  exclude: ['.git/*', 'data/index/*']
+  allow_synthetic: true
+  fix: Use a typed placeholder such as [MRN].
+
+- id: PHI-005
+  severity: critical
+  kind: regex
+  description: Labelled date of birth
+  pattern: '(?i)\b(?:DOB|date of birth)\s*[:\-]?\s*\d{1,2}[/\-]\d{1,2}[/\-]\d{2,4}\b'
+  scope: ['*']
+  exclude: ['.git/*', 'data/index/*']
+  allow_synthetic: true
+  fix: Use a typed placeholder such as [DOB].
+
+# Paths where SYNTHETIC-marked files may hold deliberate fake PHI.
+- id: PHI-CFG
+  severity: info
+  kind: config
+  description: Allowlist for SYNTHETIC-marked fixtures
+  allow_synthetic_paths: ['data/corpus/synthetic/*', 'tests/fixtures/*']
+  marker: SYNTHETIC

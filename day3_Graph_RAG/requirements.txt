@@ -1,0 +1,8 @@
+langgraph
+langchain-openai
+langchain-core
+python-dotenv
+fastapi
+uvicorn
+networkx
+python-multipart

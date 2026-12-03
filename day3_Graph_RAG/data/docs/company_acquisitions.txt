@@ -1,0 +1,3 @@
+Nova Dynamics is a robotics company founded by Elena Marsh in 2012 and headquartered in Boston. In 2019, Nova Dynamics acquired Helix Sensors, a startup that builds LiDAR sensors. Helix Sensors was founded by Raj Patel.
+In 2022, Nova Dynamics was acquired by Orion Systems for 2.1 billion dollars. Orion Systems is a conglomerate led by CEO Marcus Chen. Orion Systems also owns Pulse Energy, a battery manufacturer.
+Elena Marsh left Nova Dynamics in 2023 and joined the board of Atlas Labs. Raj Patel became head of perception at Orion Systems.

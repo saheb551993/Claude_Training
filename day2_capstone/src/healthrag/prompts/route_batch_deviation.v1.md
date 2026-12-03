@@ -1,0 +1,1 @@
+Overlay (batch_deviation): structure the answer as deviation description -> parameter versus tolerance (verbatim) -> investigation steps the SOP prescribes. NEVER state or imply a release, reject or disposition decision; name the role the document gives that decision to.

@@ -1,0 +1,8 @@
+obligation_id,regulation,reference,obligation,penalty_basis,min_penalty_inr,max_penalty_inr
+PS-01,RBI KYC Master Direction,Para 16,Customer Due Diligence before account opening,PMLA Section 13 per failure,10000,100000
+PS-02,RBI KYC Master Direction,Para 18,Identify beneficial owner at 10 percent ownership,PMLA Section 13 per failure,10000,100000
+PS-03,RBI KYC Master Direction,Para 21,Periodic KYC updation (high risk every 2 years),PMLA Section 13 per failure,10000,100000
+PS-04,RBI KYC Master Direction,Para 29,STR to FIU-IND within 7 working days,PMLA Section 13 per failure,10000,100000
+PS-05,RBI KYC Master Direction,Para 30,Cash Transaction Report by 15th of next month,PMLA Section 13 per failure,10000,100000
+PS-06,RBI KYC Master Direction,Para 41,Any breach - RBI monetary penalty on the RE,RBI penalty per breach,0,10000000
+PS-07,SEBI BRSR circular,Section 15A(b) SEBI Act,File BRSR and BRSR Core assurance as phased,"INR 1,00,000 per day of default",100000,10000000

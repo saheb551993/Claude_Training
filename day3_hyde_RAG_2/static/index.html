@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fuel Retail HyDE RAG</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b2430; --mute:#667085; --line:#e3e6eb; --acc:#1f6feb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12161c; --card:#1b212a; --ink:#e6eaf0; --mute:#97a1b0; --line:#2b3340; --acc:#5b9dff; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:880px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:20px; margin:0 0 16px; }
+  nav { display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:20px; }
+  nav button { background:none; border:0; border-bottom:2px solid transparent; padding:8px 16px; color:var(--mute); cursor:pointer; font:inherit; }
+  nav button.on { color:var(--ink); border-color:var(--acc); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin-bottom:12px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  input[type=text], input[type=number] { padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); font:inherit; }
+  input[type=text] { flex:1; min-width:240px; }
+  button.go { background:var(--acc); color:#fff; border:0; border-radius:6px; padding:8px 16px; cursor:pointer; font:inherit; }
+  .mute { color:var(--mute); font-size:13px; }
+  .answer { white-space:pre-wrap; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+  .kpi .v { font-size:28px; font-weight:600; }
+  .kpi .l { color:var(--mute); font-size:13px; }
+  label { display:block; font-size:13px; color:var(--mute); margin-bottom:4px; }
+  details { margin-top:6px; } summary { cursor:pointer; }
+  blockquote { margin:6px 0; padding-left:10px; border-left:3px solid var(--line); color:var(--mute); font-size:13px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fuel Retail Knowledge Assistant (HyDE RAG)</h1>
+  <nav>
+    <button id="t-ask" class="on" onclick="tab('ask')">Ask</button>
+    <button id="t-metrics" onclick="tab('metrics')">Metrics</button>
+  </nav>
+
+  <section id="ask">
+    <div class="card row">
+      <input type="file" id="files" multiple accept=".txt,.md">
+      <button class="go" onclick="upload()">Upload</button>
+      <span id="docs" class="mute"></span>
+    </div>
+    <div class="card row">
+      <input type="text" id="q" placeholder="Ask about pricing, wet-stock, spills, c-store rules, loyalty…" onkeydown="if(event.key==='Enter')ask()">
+      <button class="go" onclick="ask()">Ask</button>
+    </div>
+    <div id="out"></div>
+  </section>
+
+  <section id="metrics" class="hidden">
+    <h2 style="font-size:16px">KPIs</h2>
+    <div class="grid" id="kpis"></div>
+    <h2 style="font-size:16px;margin-top:24px">Hyperparameters</h2>
+    <div class="card">
+      <div class="grid" id="hps"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="go" onclick="saveHp()">Save</button>
+        <span id="hpmsg" class="mute"></span>
+      </div>
+      <p class="mute" id="note"></p>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = x => x == null ? '–' : (x * 100).toFixed(0) + '%';
+
+function tab(name) {
+  for (const t of ['ask', 'metrics']) {
+    $(t).classList.toggle('hidden', t !== name);
+    $('t-' + t).classList.toggle('on', t === name);
+  }
+  if (name === 'metrics') loadMetrics();
+}
+
+async function refreshDocs() {
+  const d = await (await fetch('/docs-list')).json();
+  $('docs').textContent = d.documents.length ? `${d.documents.length} docs, ${d.chunks} chunks` : 'No documents yet';
+}
+
+async function upload() {
+  const fd = new FormData();
+  for (const f of $('files').files) fd.append('files', f);
+  const r = await fetch('/upload', { method: 'POST', body: fd });
+  if (!r.ok) { $('docs').textContent = 'Upload failed'; return; }
+  refreshDocs();
+}
+
+async function ask() {
+  const q = $('q').value.trim();
+  if (!q) return;
+  $('out').innerHTML = '<p class="mute">Thinking…</p>';
+  const r = await fetch('/query', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: q }) });
+  const d = await r.json();
+  if (!r.ok) { $('out').innerHTML = `<div class="card">Error: ${esc(d.detail)}</div>`; return; }
+  $('out').innerHTML =
+    `<div class="card"><div class="answer">${esc(d.answer)}</div>
+       <p class="mute">Intent: ${esc(d.intent)} · Sources: ${d.sources.map(esc).join(', ') || 'none'}</p></div>` +
+    '<h2 style="font-size:16px">Top hypotheses</h2>' +
+    d.hypotheses.map(h => `<div class="card">
+      <b>${pct(h.confidence)} confidence</b>
+      <span class="mute"> (grounding ${pct(h.grounding)}, model ${pct(h.model_confidence)})</span>
+      <div>${esc(h.text)}</div>
+      <details><summary>Evidence</summary>${h.evidence.map(e =>
+        `<blockquote>${esc(e.source)} · ${pct(e.similarity)}<br>${esc(e.text)}</blockquote>`).join('')}</details>
+    </div>`).join('');
+}
+
+const HP_LABELS = { num_hypotheses: 'Hypotheses per query', top_k: 'Top-k chunks', retrieval_weight: 'Retrieval weight (0–1)', chunk_size: 'Chunk size (chars)' };
+const KPI_DEFS = [
+  ['avg_confidence', 'Avg answer confidence', pct],
+  ['avg_similarity', 'Avg retrieval similarity', pct],
+  ['grounded_rate', 'Grounded-answer rate', pct],
+  ['avg_latency_s', 'Avg latency', x => x == null ? '–' : x.toFixed(1) + ' s'],
+];
+let bounds = {};
+
+async function loadMetrics() {
+  const m = await (await fetch('/metrics')).json();
+  bounds = m.bounds;
+  $('kpis').innerHTML = KPI_DEFS.map(([k, label, fmt]) =>
+    `<div class="card kpi"><div class="v">${fmt(m.kpis[k])}</div><div class="l">${label}</div></div>`).join('');
+  $('hps').innerHTML = Object.entries(m.hyperparameters).map(([k, v]) =>
+    `<div><label for="hp-${k}">${HP_LABELS[k]}</label>
+     <input type="number" id="hp-${k}" data-k="${k}" value="${v}" min="${bounds[k][0]}" max="${bounds[k][1]}" step="${k === 'retrieval_weight' ? 0.05 : 1}"></div>`).join('');
+  $('note').textContent = `Based on ${m.kpis.queries} queries. Embedder: ${m.embedder}. ` +
+    `Heuristics, not validated: the 0.6/0.4 confidence weighting and the ${m.grounded_threshold} grounded threshold ` +
+    `(similarity scales differ between MiniLM and TF-IDF). Changing chunk size re-indexes all documents.`;
+}
+
+async function saveHp() {
+  const body = {};
+  document.querySelectorAll('#hps input').forEach(i => body[i.dataset.k] = Number(i.value));
+  const r = await fetch('/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const d = await r.json();
+  $('hpmsg').textContent = r.ok ? 'Saved' : d.detail;
+  if (r.ok) { loadMetrics(); refreshDocs(); }
+}
+
+refreshDocs();
+</script>
+</body>
+</html>

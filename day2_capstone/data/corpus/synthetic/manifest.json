@@ -1,0 +1,27 @@
+{
+  "corpus_hash": "770737d59480d4bd1faea1c9dd88353b1d809f12610a65809b688ce218a0445a",
+  "files": {
+    "batch_record/BR-CR150-DS-003.md": "b81f62da0306692ac260be29f83c97d1e301d2354c4cadb34d53047db5b67054",
+    "batch_record/BR-VX200-DP-009.md": "4455b281221333c16b04114b2ae7c935a30ab1fbe582cb6bb7b22ee199789b8c",
+    "batch_record/BR-VX200-DS-017.md": "43a254f1c889e82740cd7aa801bb2b6bfcebe6498e4c56c5ec9a38e57edc8a9c",
+    "batch_record/DEV-2024-0457.md": "56cc4b3802d28d6b33dbcdfa3fb126b16d64b39c0f00793873c7b74c5c7b0281",
+    "batch_record/SOP-QA-102.md": "6446721d8ba5e0dd1021dba3649621bf6abf533c9312804d3e82a7fcf2d6f575",
+    "med_info/MIR-0123.md": "1993b7057d5802c895e6a6beeff03eb84a470c9ac9f6a1b1bf87c5b98b181aad",
+    "med_info/MIR-0145.md": "cad7b1a41ee8dce3ab209355064bdf5efa799eed8828f14ceeb8b08760b173d8",
+    "med_info/MIR-0162.md": "669d97525f0ca1dfbddc00352aa0b365a7e7f3d782ea0f8c459184ea3a8edd46",
+    "med_info/MIR-0178.md": "2d67ad11c9c95a0bc19d986a97b082ff746b79d9236df2c8e067e34b05d84201",
+    "protocol/PRT-CR150-P2-004.md": "1b31ef9c6f6fa038991322a7718ff2cac22547b6dab388d215bc8f47c1564fe6",
+    "protocol/PRT-NE300-P1-002.md": "eeeec03a7022b58169ec4ababff4dad2ee8aa02e20d7f207bc75c385dfc51562",
+    "protocol/PRT-VX200-P2-002.md": "774568aa4ca1752ddd7c832ed30d12c56f0c521ce1e386e56c6f0d91ae82f8c6",
+    "protocol/PRT-VX200-P3-001.md": "a0fe3902bd4d96cb4ace5ab02d54686d253aa1769aae315b5fef4221d4e8fabd",
+    "pv_sop/SOP-PV-014_v2.0.md": "14137586b28c281e48f10c1020fe74dd2dd12e160bd07523863cb001c3f177e3",
+    "pv_sop/SOP-PV-014_v3.0.md": "8e7d1de83c61f1bde260f4d69acac4e37025e3519631cf7dbce453a05d5b4700",
+    "pv_sop/SOP-PV-021.md": "b09031b64f76bf240ec09cf47be0a763f2d916dab92ac6c156eac8e791a244cd",
+    "pv_sop/SOP-PV-030.md": "0e957a7d33d460e37b7cd59b634ae76a92c68cc1bc497003cf5f3e5d2a8fdea2",
+    "regulatory/REG-GL-001.md": "94bc5c6e5a432c8c3525196f0b208e91220653ce9d5beb1226dadeb9e4c1052f",
+    "regulatory/REG-GL-007.md": "825bf0d34d34ce195f728b6e9968bbf3e2ad140c136afc876bed1df747c8df39",
+    "regulatory/REG-GL-010.md": "686b9da4e9e5aeffdf8a0eb820e51a2b4ee000939ecb155cfeee0099bcc670fb"
+  },
+  "synthetic": true,
+  "version": "1.0.0"
+}

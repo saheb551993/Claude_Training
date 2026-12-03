@@ -1,0 +1,9 @@
+SAMPLE DOCUMENT (fictional) - Northgate Fuels Retail Pricing Policy
+
+1. Rack price pass-through. Site prices are reviewed every morning at 06:00 against the previous day's OPIS rack price for the terminal serving the site. When the rack price rises by more than 1.5 cents per litre (cpl), the pricing analyst may raise the pump price by the same amount the same day.
+
+2. Competitor price matching. Site managers may match the lowest competitor within 3 km, but only if the resulting gross margin on regular unleaded stays at or above 6.0 cpl. Any match below 6.0 cpl needs written approval from the regional pricing manager.
+
+3. Approval limits. Site managers may change a pump price by up to 4 cpl per day. Changes between 4 and 8 cpl need regional pricing manager approval. Changes above 8 cpl need the Head of Fuel Pricing.
+
+4. Price signage. Street signs must be updated within 30 minutes of a pump price change. Mismatches between sign and pump must be corrected before the next business day.

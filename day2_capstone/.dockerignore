@@ -1,0 +1,10 @@
+.git
+logs/
+data/index/
+**/__pycache__/
+.pytest_cache/
+.coverage
+.ruff_cache/
+.env
+.env.*
+*.pyc

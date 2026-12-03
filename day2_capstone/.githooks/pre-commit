@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Git pre-commit: same rules engine as the Claude hooks, for manual commits too.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+echo "[pre-commit] rules audit..."
+python3 -m review.run_audit --fail-on high
+echo "[pre-commit] fast tests..."
+python3 -m pytest tests/unit tests/hooks -q
+echo "[pre-commit] ok"

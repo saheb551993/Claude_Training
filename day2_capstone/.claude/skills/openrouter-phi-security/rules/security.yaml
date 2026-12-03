@@ -1,0 +1,67 @@
+# Rules for the openrouter-phi-security skill. Read by review/rules_engine.py
+# (hooks, Code-Review Agent, Tab 3). kinds: regex | ast | check
+# Never put real keys or PHI in this file; patterns only.
+- id: SEC-001
+  severity: critical
+  kind: regex
+  description: Hardcoded OpenRouter API key
+  pattern: 'sk-or-v1-[A-Za-z0-9_\-]{16,}'
+  scope: ['*']
+  exclude: ['.git/*', 'data/index/*']
+  fix: Keys come only from the sidebar (st.session_state). Remove the literal.
+
+- id: SEC-002
+  severity: critical
+  kind: regex
+  description: Hardcoded bearer token literal in source
+  pattern: '(?i)authorization["'']?\s*[:=]\s*f?["'']bearer\s+[A-Za-z0-9_\-\.]{20,}'
+  scope: ['*.py', '*.json', '*.yaml', '*.yml', '*.toml', '*.sh']
+  fix: Build the Authorization header at call time from the session key.
+
+- id: SEC-003
+  severity: high
+  kind: ast
+  check: log_secret
+  description: API key or raw query reaches print/logging
+  scope: ['src/*.py', 'app.py', 'review/*.py']
+  fix: Log hashes and counts only (never keys, raw queries or PHI).
+
+- id: SEC-004
+  severity: high
+  kind: ast
+  check: http_timeout
+  description: HTTP call or client without a timeout
+  scope: ['src/*.py', 'app.py', 'review/*.py']
+  fix: Pass an explicit timeout (config.network.timeout_s).
+
+- id: SEC-005
+  severity: high
+  kind: check
+  check: openrouter_backoff
+  description: OpenRouter client lacks 429 handling with exponential backoff
+  scope: ['src/*.py']
+  fix: Handle HTTP 429 with bounded exponential backoff plus jitter.
+
+- id: SEC-006
+  severity: critical
+  kind: ast
+  check: password_input
+  description: API-key text_input is not type="password"
+  scope: ['app.py', 'src/*.py']
+  fix: Use st.text_input(..., type="password") and store only in st.session_state.
+
+- id: SEC-007
+  severity: medium
+  kind: ast
+  check: bare_except_pass
+  description: "Exception swallowed silently (except followed by pass)"
+  scope: ['src/*.py', 'app.py', 'review/*.py']
+  fix: Handle or log (without sensitive data) and re-raise or degrade explicitly.
+
+- id: SEC-008
+  severity: medium
+  kind: ast
+  check: unclosed_resource
+  description: "open() or sqlite3.connect() used outside a with-block and never closed"
+  scope: ['src/*.py', 'app.py', 'review/*.py']
+  fix: Use a with-block or close in finally.

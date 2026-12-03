@@ -1,0 +1,8 @@
+[
+ {"q": "What is the TDS rate under Section 194C for individuals?", "expected_source": "income_tax_tds.md"},
+ {"q": "Which GST return is the summary return for tax payment and when is it due?", "expected_source": "gst_compliance.md"},
+ {"q": "Which form is the accountant report for international transactions?", "expected_source": "transfer_pricing.md"},
+ {"q": "What are the advance tax instalment dates?", "expected_source": "income_tax_tds.md"},
+ {"q": "When can input tax credit be claimed under Section 16?", "expected_source": "gst_compliance.md"},
+ {"q": "Due date of Form 26Q non-salary TDS return", "expected_source": "filing_calendar.csv"}
+]

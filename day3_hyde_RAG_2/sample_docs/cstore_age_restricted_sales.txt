@@ -1,0 +1,11 @@
+SAMPLE DOCUMENT (fictional) - Convenience Store Age-Restricted Sales Rules
+
+1. Tobacco and vaping products: customers must be 21 or older. Ask for photo ID from anyone who looks under 30.
+
+2. Alcohol: customers must be 21 or older. Ask for photo ID from anyone who looks under 30. Alcohol sales stop at 23:00 and resume at 06:00.
+
+3. Lottery tickets: customers must be 18 or older. Ask for photo ID from anyone who looks under 25.
+
+4. Acceptable ID: government-issued photo ID that is unexpired, such as a driver licence or passport. Expired ID is never accepted.
+
+5. Refusals. Staff must refuse the sale if ID is missing or doubtful, and record the refusal in the refusals log. Staff who sell to an underage customer must complete retraining within 7 days.

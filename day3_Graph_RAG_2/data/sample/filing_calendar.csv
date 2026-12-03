@@ -1,0 +1,9 @@
+form,description,frequency,due_date,act,section
+GSTR-1,Outward supplies return,Monthly,11th of next month,CGST Act,Section 37
+GSTR-3B,Summary return and tax payment,Monthly,20th of next month,CGST Act,Section 39
+GSTR-9,GST annual return,Annual,31 December,CGST Act,Section 44
+TDS Payment,Deposit of TDS,Monthly,7th of next month,Income-tax Act,Section 194C
+Form 26Q,Non-salary TDS return,Quarterly,31 July / 31 Oct / 31 Jan / 31 May,Income-tax Act,Section 200
+Advance Tax,Advance tax instalment,Quarterly,15 Jun / 15 Sep / 15 Dec / 15 Mar,Income-tax Act,Section 234C
+Form 3CEB,Transfer pricing accountant report,Annual,31 October,Income-tax Act,Section 92E
+ITR-6,Corporate income tax return,Annual,31 October,Income-tax Act,Section 139(1)

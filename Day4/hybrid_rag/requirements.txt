@@ -1,0 +1,17 @@
+chromadb
+rank-bm25
+networkx
+sentence-transformers
+transformers
+torch
+numpy
+pypdf
+pillow
+pytest
+openai
+pyyaml
+python-dotenv
+fastapi
+uvicorn
+
+# crawler venv only (hybrid_rag/.venv): crawl4ai, mcp<2, pyyaml

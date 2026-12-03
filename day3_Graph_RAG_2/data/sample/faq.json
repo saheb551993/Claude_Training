@@ -1,0 +1,6 @@
+[
+ {"question": "What happens if GSTR-3B is filed late?", "answer": "Late fee plus interest under Section 50 of the CGST Act applies on the unpaid tax."},
+ {"question": "Which form reports non-salary TDS?", "answer": "Form 26Q, filed quarterly; credits are visible in Form 26AS."},
+ {"question": "What is Form 3CEB?", "answer": "The transfer pricing accountant's report required under Section 92E for international transactions."},
+ {"question": "When is ITC available?", "answer": "Under Section 16 of the CGST Act, when the supplier invoice appears in GSTR-2B and goods or services are received."}
+]

@@ -1,0 +1,18 @@
+[
+  {"q": "A competitor dropped their price. Can I match it, and what margin do I need to keep?", "source": "pricing_policy.txt", "facts": [["6.0"]]},
+  {"q": "How much can I change a pump price in a day without needing approval?", "source": "pricing_policy.txt", "facts": [["4 cpl", "4 cents", "4 c"]]},
+  {"q": "Who has to approve a pump price change above 8 cpl?", "source": "pricing_policy.txt", "facts": [["head of fuel pricing"]]},
+  {"q": "Our unleaded variance was 0.7% two days running. What do we do?", "source": "wet_stock_reconciliation_sop.txt", "facts": [["investigat"], ["0.5"]]},
+  {"q": "How close must a manual dip reading be to the automatic tank gauge?", "source": "wet_stock_reconciliation_sop.txt", "facts": [["0.5"]]},
+  {"q": "About 30 litres of diesel spilled on the forecourt. What are the first steps and who do I call?", "source": "ust_leak_spill_response.txt", "facts": [["0800-555-0142"], ["e-stop", "emergency stop"]]},
+  {"q": "A spill reached a drain. Who reports it to the regulator and by when?", "source": "ust_leak_spill_response.txt", "facts": [["24 hours", "24 h"], ["environmental compliance"]]},
+  {"q": "What ID do I need to check for lottery tickets?", "source": "cstore_age_restricted_sales.txt", "facts": [["18"], ["25"]]},
+  {"q": "What time does alcohol selling stop at night?", "source": "cstore_age_restricted_sales.txt", "facts": [["23:00", "11 pm", "11:00 pm", "11pm"]]},
+  {"q": "How many points do I need for a fuel discount and what is the cap per transaction?", "source": "loyalty_program_rules.txt", "facts": [["100"], ["60"]]},
+  {"q": "Do my reward points ever run out?", "source": "loyalty_program_rules.txt", "facts": [["12 months", "12-month", "twelve months"]]},
+  {"q": "Gas leaked all over the pump area, what now?", "source": "ust_leak_spill_response.txt", "facts": [["e-stop", "emergency stop"]]},
+  {"q": "A teenager wants to buy cigarettes and has no card on him.", "source": "cstore_age_restricted_sales.txt", "facts": [["refuse"]]},
+  {"q": "My tank numbers don't add up for the past few days.", "source": "wet_stock_reconciliation_sop.txt", "facts": [["investigat"]]},
+  {"q": "What is the capital of Australia?", "refusal": true},
+  {"q": "What is the diesel price at the Northgate site on Main Street today?", "refusal": true}
+]

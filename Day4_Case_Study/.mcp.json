@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "crawl4ai-local": {
+      "command": "hybrid_rag/.venv/bin/python",
+      "args": [
+        "hybrid_rag/tools/crawl_mcp.py"
+      ],
+      "env": {
+        "CRAWL4AI_NO_CLOUD_NOTICE": "1"
+      }
+    },
+    "rag-casestudy": {
+      "command": "python3",
+      "args": [
+        "hybrid_rag/tools/rag_mcp.py"
+      ]
+    }
+  }
+}

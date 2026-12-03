@@ -1,0 +1,48 @@
+chunking:
+  chunk_size_tokens: 400
+  min_chunk_tokens: 50
+  sim_threshold: 0.55
+sparse_tokenizer:
+  lowercase: true
+  stemmer: true
+  keep_negations: true
+bm25:
+  k1: 1.5
+  b: 0.75
+embedding:
+  text_model: BAAI/bge-base-en-v1.5
+  image_model: clip-ViT-B-32
+  query_instruction: "Represent this sentence for searching relevant passages: "
+chroma:
+  space: cosine
+  M: 16
+  construction_ef: 128
+  search_ef: 64
+retrieval:
+  top_k_dense: 30
+  top_k_bm25: 30
+  rrf_k: 60
+  weight_dense: 1.0
+  weight_bm25: 1.0
+  graph_boost: 0.02
+graph:
+  hops: 2
+
+rerank:
+  enabled: true
+  reranker_model: BAAI/bge-reranker-base
+  rerank_top_n: 5
+  candidate_pool: 20
+  min_rerank_score: 0.3
+generation:
+  llm_model: anthropic/claude-sonnet-4.5
+  temperature: 0.0
+  max_tokens: 600
+  base_url: https://openrouter.ai/api/v1
+crawl:
+  # Only domains listed here can be crawled. Add a site only after checking its terms of use.
+  allowed_domains: [medlineplus.gov, cdc.gov]
+  max_pages_default: 30
+  max_pages_hard: 100
+  max_chars_per_page: 20000
+  delay_seconds: 1.0

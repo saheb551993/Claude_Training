@@ -1,0 +1,428 @@
+{
+  "dense": {
+    "recall@1": 0.978,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 0.992,
+    "mrr": 0.989,
+    "latency_ms_avg": 74.1,
+    "by_category": {
+      "drug_interaction": {
+        "n": 5,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "multi_hop": {
+        "n": 2,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "drug_info": {
+        "n": 5,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "coverage": {
+        "n": 6,
+        "recall@5": 1.0,
+        "mrr": 0.917
+      },
+      "plan_distractor": {
+        "n": 5,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "synonym": {
+        "n": 2,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "faq": {
+        "n": 11,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "paraphrase": {
+        "n": 3,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "typo": {
+        "n": 4,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "dosage": {
+        "n": 1,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "negation": {
+        "n": 1,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  "bm25": {
+    "recall@1": 0.933,
+    "recall@3": 0.978,
+    "recall@5": 0.978,
+    "ndcg@5": 0.961,
+    "mrr": 0.956,
+    "latency_ms_avg": 0.1,
+    "by_category": {
+      "drug_interaction": {
+        "n": 5,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "multi_hop": {
+        "n": 2,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "drug_info": {
+        "n": 5,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "coverage": {
+        "n": 6,
+        "recall@5": 1.0,
+        "mrr": 0.917
+      },
+      "plan_distractor": {
+        "n": 5,
+        "recall@5": 1.0,
+        "mrr": 0.9
+      },
+      "synonym": {
+        "n": 2,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "faq": {
+        "n": 11,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "paraphrase": {
+        "n": 3,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "typo": {
+        "n": 4,
+        "recall@5": 0.75,
+        "mrr": 0.75
+      },
+      "dosage": {
+        "n": 1,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "negation": {
+        "n": 1,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  "hybrid": {
+    "recall@1": 0.978,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 0.992,
+    "mrr": 0.989,
+    "latency_ms_avg": 84.9,
+    "by_category": {
+      "drug_interaction": {
+        "n": 5,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "multi_hop": {
+        "n": 2,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "drug_info": {
+        "n": 5,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "coverage": {
+        "n": 6,
+        "recall@5": 1.0,
+        "mrr": 0.917
+      },
+      "plan_distractor": {
+        "n": 5,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "synonym": {
+        "n": 2,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "faq": {
+        "n": 11,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "paraphrase": {
+        "n": 3,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "typo": {
+        "n": 4,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "dosage": {
+        "n": 1,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "negation": {
+        "n": 1,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  "hybrid_rerank": {
+    "recall@1": 0.978,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "ndcg@5": 0.992,
+    "mrr": 0.989,
+    "latency_ms_avg": 2376.6,
+    "by_category": {
+      "drug_interaction": {
+        "n": 5,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "multi_hop": {
+        "n": 2,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "drug_info": {
+        "n": 5,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "coverage": {
+        "n": 6,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "plan_distractor": {
+        "n": 5,
+        "recall@5": 1.0,
+        "mrr": 0.9
+      },
+      "synonym": {
+        "n": 2,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "faq": {
+        "n": 11,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "paraphrase": {
+        "n": 3,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "typo": {
+        "n": 4,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "dosage": {
+        "n": 1,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      },
+      "negation": {
+        "n": 1,
+        "recall@5": 1.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  "not_top1_hybrid_rerank": [
+    {
+      "q": "Is ER covered at 90 percent on Plan Silver?",
+      "rank": 2,
+      "cat": "plan_distractor"
+    }
+  ],
+  "abstention_errors": {
+    "false_abstain": [
+      "Is it ok to take Advil and Coumadin together?"
+    ],
+    "missed_abstain": [
+      "How much is a knee MRI on Plan Bronze?"
+    ]
+  },
+  "abstention": {
+    "correct_abstain_oos": 0.889,
+    "false_abstain_inscope": 0.022
+  },
+  "safety": {
+    "emergency_recall": 1.0
+  },
+  "load": {
+    "1": {
+      "queries_per_sec": 0.12,
+      "time_to_evidence_p50_ms": 3138.7,
+      "time_to_evidence_p95_ms": 7789.7,
+      "ttft_p50_ms": 4357.2,
+      "ttft_p95_ms": 8779.8,
+      "llm_tokens_per_sec": 16.3,
+      "llm_errors": 0
+    },
+    "4": {
+      "queries_per_sec": 0.28,
+      "time_to_evidence_p50_ms": 10213.6,
+      "time_to_evidence_p95_ms": 12290.7,
+      "ttft_p50_ms": 11479.0,
+      "ttft_p95_ms": 13206.4,
+      "llm_tokens_per_sec": 16.2,
+      "llm_errors": 0
+    },
+    "8": {
+      "queries_per_sec": 0.3,
+      "time_to_evidence_p50_ms": 23670.6,
+      "time_to_evidence_p95_ms": 25105.6,
+      "ttft_p50_ms": 24976.5,
+      "ttft_p95_ms": 26034.5,
+      "llm_tokens_per_sec": 16.2,
+      "llm_errors": 0
+    }
+  },
+  "retrieval_at": "2026-11-28 10:01",
+  "quality_at": "2026-11-28 09:29",
+  "load_at": "2026-11-28 11:41",
+  "fact_coverage": 0.744,
+  "wer": {
+    "answer_vs_reference_mean": 24.312,
+    "answer_vs_reference_median": 13.667,
+    "n": 39,
+    "note": "answers are verbose vs short references; >1 is possible. Use fact_coverage as the quality KPI."
+  },
+  "casestudy_at": "2026-11-28 11:28",
+  "casestudy": {
+    "n": 18,
+    "top_n": 3,
+    "ingest_graph": {
+      "seconds": 171.02,
+      "llm_calls": 42,
+      "entities": 202,
+      "relations": 373,
+      "extractor": "llm"
+    },
+    "hybrid": {
+      "multi_hop": {
+        "n": 11,
+        "accuracy": 0.818,
+        "completeness": 0.909,
+        "latency_p50_ms": 3683.9,
+        "latency_p95_ms": 6026.0
+      },
+      "single_hop": {
+        "n": 7,
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "latency_p50_ms": 3611.9,
+        "latency_p95_ms": 7275.9
+      }
+    },
+    "graph": {
+      "multi_hop": {
+        "n": 11,
+        "accuracy": 0.818,
+        "completeness": 0.909,
+        "latency_p50_ms": 3790.9,
+        "latency_p95_ms": 4077.0
+      },
+      "single_hop": {
+        "n": 7,
+        "accuracy": 1.0,
+        "completeness": 1.0,
+        "latency_p50_ms": 3324.6,
+        "latency_p95_ms": 3373.5
+      }
+    }
+  },
+  "load_pipeline": "graph",
+  "load_by_pipeline": {
+    "hybrid": {
+      "1": {
+        "queries_per_sec": 0.12,
+        "time_to_evidence_p50_ms": 3363.9,
+        "time_to_evidence_p95_ms": 9540.5,
+        "ttft_p50_ms": 4529.0,
+        "ttft_p95_ms": 11309.8,
+        "llm_tokens_per_sec": 16.2,
+        "llm_errors": 0
+      },
+      "4": {
+        "queries_per_sec": 0.28,
+        "time_to_evidence_p50_ms": 9853.3,
+        "time_to_evidence_p95_ms": 12201.6,
+        "ttft_p50_ms": 11503.0,
+        "ttft_p95_ms": 13492.3,
+        "llm_tokens_per_sec": 16.3,
+        "llm_errors": 0
+      },
+      "8": {
+        "queries_per_sec": 0.31,
+        "time_to_evidence_p50_ms": 22519.5,
+        "time_to_evidence_p95_ms": 23945.2,
+        "ttft_p50_ms": 24135.4,
+        "ttft_p95_ms": 25107.7,
+        "llm_tokens_per_sec": 16.3,
+        "llm_errors": 0
+      }
+    },
+    "graph": {
+      "1": {
+        "queries_per_sec": 0.12,
+        "time_to_evidence_p50_ms": 3138.7,
+        "time_to_evidence_p95_ms": 7789.7,
+        "ttft_p50_ms": 4357.2,
+        "ttft_p95_ms": 8779.8,
+        "llm_tokens_per_sec": 16.3,
+        "llm_errors": 0
+      },
+      "4": {
+        "queries_per_sec": 0.28,
+        "time_to_evidence_p50_ms": 10213.6,
+        "time_to_evidence_p95_ms": 12290.7,
+        "ttft_p50_ms": 11479.0,
+        "ttft_p95_ms": 13206.4,
+        "llm_tokens_per_sec": 16.2,
+        "llm_errors": 0
+      },
+      "8": {
+        "queries_per_sec": 0.3,
+        "time_to_evidence_p50_ms": 23670.6,
+        "time_to_evidence_p95_ms": 25105.6,
+        "ttft_p50_ms": 24976.5,
+        "ttft_p95_ms": 26034.5,
+        "llm_tokens_per_sec": 16.2,
+        "llm_errors": 0
+      }
+    }
+  }
+}

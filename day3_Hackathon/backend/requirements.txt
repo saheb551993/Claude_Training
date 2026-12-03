@@ -1,0 +1,32 @@
+# Core (Step 0). ML packages (torch CPU, FlagEmbedding, chromadb, node2vec, unstructured) are added at the step that needs them.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+python-dotenv>=1.0
+python-multipart>=0.0.9
+langchain>=1.0
+langchain-openai>=1.0
+langgraph>=1.0
+networkx>=3.3
+pytest>=8
+
+# Step 1 - ingestion. UnstructuredPDFLoader imports unstructured_inference (needs torch) even in "fast" mode.
+# Install CPU-only torch FIRST to avoid ~3 GB of CUDA wheels:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+langchain-community>=0.4
+unstructured>=0.18
+unstructured_inference>=1.2
+pdfminer.six
+pikepdf
+pypdf
+pi_heif
+pdf2image
+unstructured.pytesseract
+effdet
+google-cloud-vision
+onnx
+python-docx>=1.1
+
+# Corpus generation (dev only)
+reportlab>=4

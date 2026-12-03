@@ -1,0 +1,69 @@
+# Clinical synonym map (SYNTHETIC project asset; curated, deterministic).
+# Shared by stage 1 (canonicalization) and the Triage Agent (query expansion).
+# abbrev: true => match only exact-case whole-word abbreviations (e.g. "MI", not "mi").
+version: "1.0"
+groups:
+  - {canonical: dyspnea, synonyms: [shortness of breath, difficulty breathing, breathlessness, breathing difficulty, labored breathing]}
+  - {canonical: pyrexia, synonyms: [fever, high temperature, elevated temperature, febrile]}
+  - {canonical: myocardial infarction, synonyms: [heart attack, cardiac infarction]}
+  - {canonical: MI, synonyms: [myocardial infarction], abbrev: true}
+  - {canonical: hepatic impairment, synonyms: [liver problems, liver impairment, liver dysfunction, liver disease, hepatic dysfunction]}
+  - {canonical: renal impairment, synonyms: [kidney impairment, kidney problems, kidney disease, kidney dysfunction, renal dysfunction]}
+  - {canonical: hypotension, synonyms: [low blood pressure]}
+  - {canonical: hypertension, synonyms: [high blood pressure]}
+  - {canonical: bradycardia, synonyms: [slow heart rate, low heart rate]}
+  - {canonical: tachycardia, synonyms: [fast heart rate, rapid heart rate]}
+  - {canonical: hyperkalemia, synonyms: [high potassium, elevated potassium]}
+  - {canonical: rash, synonyms: [skin eruption, skin reaction]}
+  - {canonical: pruritus, synonyms: [itching, itchy skin]}
+  - {canonical: nausea, synonyms: [feeling sick, queasiness]}
+  - {canonical: emesis, synonyms: [vomiting, throwing up]}
+  - {canonical: headache, synonyms: [cephalalgia]}
+  - {canonical: fatigue, synonyms: [tiredness, exhaustion]}
+  - {canonical: infection, synonyms: [infectious disease]}
+  - {canonical: stroke, synonyms: [cerebrovascular accident]}
+  - {canonical: CVA, synonyms: [cerebrovascular accident, stroke], abbrev: true}
+  - {canonical: injection site reaction, synonyms: [injection reaction, site reaction]}
+  - {canonical: serious adverse event, synonyms: [serious adverse experience]}
+  - {canonical: SAE, synonyms: [serious adverse event], abbrev: true}
+  - {canonical: adverse event, synonyms: [adverse experience, side effect, adverse reaction]}
+  - {canonical: AE, synonyms: [adverse event], abbrev: true}
+  - {canonical: dose-limiting toxicity, synonyms: [dose limiting toxicity]}
+  - {canonical: DLT, synonyms: [dose-limiting toxicity], abbrev: true}
+  - {canonical: alanine aminotransferase, synonyms: [ALT, SGPT]}
+  - {canonical: upper limit of normal, synonyms: [ULN]}
+  - {canonical: estimated glomerular filtration rate, synonyms: [eGFR, kidney function]}
+  - {canonical: monoclonal antibody, synonyms: [mAb, biologic antibody]}
+  - {canonical: subcutaneous, synonyms: [SC, SQ, under the skin]}
+  - {canonical: intravenous, synonyms: [IV]}
+  - {canonical: once daily, synonyms: [QD, daily dose]}
+  - {canonical: prefilled syringe, synonyms: [pre-filled syringe, PFS]}
+  - {canonical: standard operating procedure, synonyms: [SOP]}
+  - {canonical: quality assurance, synonyms: [QA]}
+  - {canonical: quality control, synonyms: [QC]}
+  - {canonical: drug substance, synonyms: [DS, active substance, bulk drug substance]}
+  - {canonical: drug product, synonyms: [DP, finished product]}
+  - {canonical: in-process control, synonyms: [IPC, in process control]}
+  - {canonical: deviation, synonyms: [nonconformance, non-conformance, excursion event]}
+  - {canonical: out of specification, synonyms: [OOS, out-of-specification]}
+  - {canonical: corrective and preventive action, synonyms: [CAPA]}
+  - {canonical: osmolality, synonyms: [osmolarity]}
+  - {canonical: endotoxin, synonyms: [bacterial endotoxin, pyrogen]}
+  - {canonical: aggregates, synonyms: [high molecular weight aggregates, HMW, protein aggregates]}
+  - {canonical: bioburden, synonyms: [microbial load, microbial burden]}
+  - {canonical: temperature excursion, synonyms: [storage excursion, cold chain excursion, left out of the fridge]}
+  - {canonical: refrigerated, synonyms: [fridge, cold storage, 2 C to 8 C]}
+  - {canonical: pharmacovigilance, synonyms: [drug safety, PV]}
+  - {canonical: medical information, synonyms: [med info, MI response]}
+  - {canonical: regulatory submission, synonyms: [dossier, marketing application, filing]}
+  - {canonical: electronic common technical document, synonyms: [eCTD, CTD]}
+  - {canonical: labeling, synonyms: [labelling, product label, package insert, prescribing information]}
+  - {canonical: exclusion criteria, synonyms: [exclusion criterion, ineligibility criteria, not eligible]}
+  - {canonical: inclusion criteria, synonyms: [eligibility criteria, inclusion criterion]}
+  - {canonical: dose modification, synonyms: [dose adjustment, dose reduction, dose hold]}
+  - {canonical: discontinue, synonyms: [stop treatment, withdraw treatment, permanently stop]}
+  - {canonical: pregnancy, synonyms: [pregnant, gestation]}
+  - {canonical: concomitant medication, synonyms: [co-medication, concurrent medication, con-med]}
+  - {canonical: live vaccine, synonyms: [live attenuated vaccine]}
+  - {canonical: pediatric, synonyms: [paediatric, children, child]}
+  - {canonical: off-label, synonyms: [unapproved use, outside the approved use]}
